@@ -101,12 +101,12 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
                     <SeverityBadge status={cell.status} />
                   </div>
 
-                  <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
-                    <div>
+                  <div className="mt-1.5 grid grid-cols-1 gap-x-3 gap-y-1 text-[11.5px] sm:grid-cols-2">
+                    <div className="min-w-0 break-words">
                       <span className="text-[#77827C]">Raw: </span>
                       <span className="font-mono text-[#1E2925]">{cell.rawValue ?? "—"}</span>
                     </div>
-                    <div>
+                    <div className="min-w-0 break-words">
                       <span className="text-[#77827C]">Normalized: </span>
                       <span className="font-mono text-[#1E2925]">
                         {cell.normalized !== null ? String(cell.normalized) : "—"}

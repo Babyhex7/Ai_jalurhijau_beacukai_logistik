@@ -187,7 +187,7 @@ export function AuditDashboard({ id }: { id: string }) {
 
       {/* Main Split: Reconciliation Matrix + Evidence Inspection Panel */}
       <div className="grid gap-6 xl:grid-cols-12">
-        <div className="xl:col-span-8">
+        <div className="min-w-0 xl:col-span-8">
           <ReconciliationMatrix
             findings={report.findings}
             selectedField={selectedFinding.field}
@@ -198,7 +198,7 @@ export function AuditDashboard({ id }: { id: string }) {
           />
         </div>
 
-        <div className="xl:col-span-4">
+        <div className="min-w-0 xl:col-span-4">
           <InspectionPanel
             report={report}
             finding={selectedFinding}

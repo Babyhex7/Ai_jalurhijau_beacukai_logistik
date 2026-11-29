@@ -253,7 +253,7 @@ export function UploadWorkspace({ autoLoadDemo = false }: { autoLoadDemo?: boole
 
           {/* Engine bar & footer action */}
           <div className="flex flex-col gap-4 rounded-lg border border-[#E2E6E3] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3 text-[12.5px]">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3 text-[12.5px]">
               <label htmlFor="engine-select" className="font-medium text-[#27332F]">
                 Extraction Engine:
               </label>
@@ -261,7 +261,7 @@ export function UploadWorkspace({ autoLoadDemo = false }: { autoLoadDemo?: boole
                 id="engine-select"
                 value={engineChoice}
                 onChange={(e) => setEngineChoice(e.target.value as ProviderId | "auto")}
-                className="rounded-md border border-[#D4DBD6] bg-[#F7F8F5] px-2.5 py-1.5 text-[12.5px] font-medium text-[#1E2925]"
+                className="max-w-full rounded-md border border-[#D4DBD6] bg-[#F7F8F5] px-2.5 py-1.5 text-[12.5px] font-medium text-[#1E2925]"
               >
                 <option value="auto">
                   Auto ({engineInfo ? engineInfo.activeLabel : "detecting…"})

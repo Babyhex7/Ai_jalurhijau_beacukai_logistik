@@ -77,20 +77,20 @@ export function ProcessingPanel({ stages, docs }: Props) {
               return (
                 <li
                   key={dt}
-                  className="flex items-center justify-between gap-3 rounded border border-[#E2E6E3] bg-white px-3 py-2 text-[12.5px]"
+                  className="flex flex-col gap-1 rounded border border-[#E2E6E3] bg-white px-3 py-2 text-[12.5px] sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                 >
                   <span className="font-medium text-[#1E2925]">{DOCUMENT_LABELS[dt]}</span>
-                  <span className="flex items-center gap-1.5 text-[12px] text-[#66736E]">
+                  <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[#66736E]">
                     {dp.status === "done" && (
                       <>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#16865B]" />
-                        <span className="font-mono text-[11.5px]">{dp.detail}</span>
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#16865B]" />
+                        <span className="truncate font-mono text-[11.5px]">{dp.detail}</span>
                       </>
                     )}
                     {dp.status === "failed" && (
                       <>
-                        <AlertCircle className="h-3.5 w-3.5 text-[#CF3E3E]" />
-                        <span className="text-[#B42D2D]">{dp.detail}</span>
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#CF3E3E]" />
+                        <span className="truncate text-[#B42D2D]">{dp.detail}</span>
                       </>
                     )}
                     {dp.status === "pending" && <span>Waiting…</span>}

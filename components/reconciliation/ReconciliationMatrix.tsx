@@ -97,6 +97,10 @@ export function ReconciliationMatrix({
         </div>
       </div>
 
+      <div className="border-b border-[#EFF2EF] bg-[#F7F8F5]/60 px-4 py-1.5 text-[11px] text-[#77827C] sm:hidden">
+        Swipe table horizontally to compare all 4 documents.
+      </div>
+
       <div className="overflow-x-auto">
         <table className="w-full min-w-[740px] border-collapse text-left text-[13px]">
           <thead>
