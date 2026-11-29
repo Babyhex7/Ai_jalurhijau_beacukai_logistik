@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Printer, Plus, AlertTriangle, ShieldCheck } from "lucide-react";
-import type { AuditFinding, DocumentType } from "@/types/audit";
-import { useAudits, useIsClient } from "@/lib/store/audits";
+import type { AuditFinding, AuditStatus, DocumentType } from "@/types/audit";
+import { setFindingResolution, useAudits, useIsClient } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
 import { AuditStatusBadge } from "@/components/ui/SeverityBadge";
 import { ReconciliationMatrix, type SeverityFilter } from "@/components/reconciliation/ReconciliationMatrix";
@@ -67,6 +67,21 @@ export function AuditDashboard({ id }: { id: string }) {
     report.findings.find((f) => f.field === activeField) ?? report.findings[0];
 
   const hasFallbackReason = report.documents.find((d) => d.fallbackReason)?.fallbackReason;
+  const resolutions = report.resolutions ?? {};
+  const unresolvedCritical = report.findings.filter(
+    (f) => f.severity === "CRITICAL" && !resolutions[f.field],
+  ).length;
+  const unresolvedReview = report.findings.filter(
+    (f) => (f.severity === "MISSING" || f.severity === "NEEDS_REVIEW") && !resolutions[f.field],
+  ).length;
+  const effectiveStatus: AuditStatus =
+    unresolvedCritical > 0
+      ? "ACTION_REQUIRED"
+      : report.status === "EXTRACTION_INCOMPLETE"
+        ? "EXTRACTION_INCOMPLETE"
+        : unresolvedReview > 0
+          ? "REVIEW_REQUIRED"
+          : "READY_FOR_MANUAL_REVIEW";
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8">
@@ -86,7 +101,7 @@ export function AuditDashboard({ id }: { id: string }) {
             <h1 className="text-[22px] font-bold tracking-tight text-[#10211B]">
               {t("Audit Pengiriman", "Shipment Audit")} {report.shipmentRef ? `· B/L ${report.shipmentRef}` : ""}
             </h1>
-            <AuditStatusBadge status={report.status} />
+            <AuditStatusBadge status={effectiveStatus} />
           </div>
 
           <p className="mt-1 text-[12.5px] text-[#6D7F78]">
@@ -161,27 +176,50 @@ export function AuditDashboard({ id }: { id: string }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#F0C7C7] bg-[#FCEEEE]/50 px-4 py-3.5">
-          <div className="text-[12px] font-semibold text-[#A82727]">
-            {t("Temuan Kritis", "Critical Discrepancies")}
+        <div
+          className={`rounded-xl border px-4 py-3.5 ${
+            unresolvedCritical > 0
+              ? "border-[#F0C7C7] bg-[#FCEEEE]/50"
+              : "border-[#C6E4D5] bg-[#EDF8F2]/70"
+          }`}
+        >
+          <div
+            className={`text-[12px] font-semibold ${
+              unresolvedCritical > 0 ? "text-[#A82727]" : "text-[#12805A]"
+            }`}
+          >
+            {t("Temuan Kritis Aktif", "Open Criticals")}
           </div>
-          <div className="mt-1 font-mono text-[24px] font-bold tabular-nums text-[#B42D2D]">
-            {report.summary.critical}
+          <div
+            className={`mt-1 font-mono text-[24px] font-bold tabular-nums ${
+              unresolvedCritical > 0 ? "text-[#B42D2D]" : "text-[#12805A]"
+            }`}
+          >
+            {unresolvedCritical}
           </div>
-          <div className="text-[11px] text-[#A82727]/85">
-            {t("Perlu perbaikan pra-PIB", "Require correction pre-PIB")}
+          <div
+            className={`text-[11px] ${
+              unresolvedCritical > 0 ? "text-[#A82727]/85" : "text-[#12805A]"
+            }`}
+          >
+            {unresolvedCritical > 0
+              ? t("Perlu perbaikan pra-PIB", "Require correction pre-PIB")
+              : t("Semua temuan kritis terverifikasi", "All criticals verified")}
           </div>
         </div>
       </div>
 
       {/* Rupiah at Risk */}
-      <RiskExposureCard risk={report.risk} findings={report.findings} status={report.status} />
+      <div className="print-break-avoid">
+        <RiskExposureCard risk={report.risk} findings={report.findings} status={effectiveStatus} />
+      </div>
 
       {/* Main Split: Reconciliation Matrix + Evidence Inspection Panel */}
       <div className="grid gap-6 xl:grid-cols-12">
-        <div className="min-w-0 xl:col-span-8">
+        <div className="min-w-0 xl:col-span-8 print-break-avoid">
           <ReconciliationMatrix
             findings={report.findings}
+            resolutions={resolutions}
             selectedField={selectedFinding.field}
             filter={filter}
             onFilterChange={setFilter}
@@ -190,10 +228,12 @@ export function AuditDashboard({ id }: { id: string }) {
           />
         </div>
 
-        <div className="min-w-0 xl:col-span-4">
+        <div className="no-print min-w-0 xl:col-span-4">
           <InspectionPanel
             report={report}
             finding={selectedFinding}
+            resolution={resolutions[selectedFinding.field]}
+            onResolve={(field, note) => setFindingResolution(report.id, field, note)}
             onOpenLetter={(finding, targetDoc) => setLetterState({ finding, targetDoc })}
           />
         </div>

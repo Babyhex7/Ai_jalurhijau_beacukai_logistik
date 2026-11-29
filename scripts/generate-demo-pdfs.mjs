@@ -324,3 +324,104 @@ async function save(pdf, name, title) {
   d.footer("Draft PIB · Ref MAEU123456789");
   await save(d.pdf, "draft-pib-MAEU123456789.pdf", "Draft PIB MAEU123456789");
 }
+
+// ───────────────────────── Clean Bill of Lading (12,500 KG, PT MAJU JAYA INDONESIA) ─────────────────────────
+{
+  const d = await makeDoc();
+  const { t, box, hr, right } = d;
+  t("SAMUDRA EXPRESS LINE", 40, 792, { bold: true, size: 13 });
+  t("Synthetic carrier for demonstration", 40, 779, { size: 7.5, color: MUTED });
+  right("BILL OF LADING", 555, 792, { bold: true, size: 15 });
+  right("FOR PORT-TO-PORT OR COMBINED TRANSPORT", 555, 779, { size: 7, color: MUTED });
+
+  const L = 40, M = 300, W = 255;
+  box(L, 690, W, 70);
+  t("SHIPPER", L + 8, 750, { size: 7, bold: true, color: MUTED });
+  SHIPPER.forEach((l, i) => t(l, L + 8, 736 - i * 11, { size: 7.5 }));
+
+  box(M, 690, W, 70);
+  t("B/L No.", M + 8, 750, { size: 7, bold: true, color: MUTED });
+  t("MAEU123456789", M + 8, 733, { bold: true, size: 12 });
+  t("Booking No.: SZX2610448", M + 8, 714, { size: 7.5 });
+
+  box(L, 612, W, 74);
+  t("CONSIGNEE", L + 8, 676, { size: 7, bold: true, color: MUTED });
+  t("PT MAJU JAYA INDONESIA", L + 8, 662, { size: 8.5, bold: true });
+  t("JL. RAYA CAKUNG CILINCING KM 3 NO. 12", L + 8, 650, { size: 7.5 });
+  t("JAKARTA UTARA 14130, INDONESIA", L + 8, 639, { size: 7.5 });
+
+  box(M, 612, W, 74);
+  t("NOTIFY PARTY", M + 8, 676, { size: 7, bold: true, color: MUTED });
+  t("SAME AS CONSIGNEE", M + 8, 662, { size: 7.5 });
+
+  box(L, 420, 515, 160);
+  t("Total Number of Packages: 500 CTNS", L + 8, 520, { bold: true });
+  t("Gross Weight: 12,500.00 KGS", M + 8, 520, { bold: true });
+  t("HANDHELD DATA TERMINALS HT-200 / HT-350 · INVOICE INV-2026-001", L + 8, 496, { size: 7.5 });
+  hr(380, 555, 330);
+  t("Authorized Signature", 380, 320, { size: 7.5, color: MUTED });
+  d.footer("B/L MAEU123456789 (Clean)");
+  await save(d.pdf, "clean-bill-of-lading-MAEU123456789.pdf", "Clean Bill of Lading MAEU123456789");
+}
+
+// ───────────────────────── Clean Draft PIB (HS 8471.30.10, 500 CTNS, FOB 45,000) ─────────────────────────
+async function makeDraftPibVariant(fileName, { hsCode, packages, incoterm, valueLabel, valueAmount }) {
+  const d = await makeDoc();
+  const { t, box, hr, right } = d;
+  t("PEMBERITAHUAN IMPOR BARANG (PIB)", 40, 792, { bold: true, size: 13 });
+  t("BC 2.0  ·  DRAFT INTERNAL — BELUM DIAJUKAN", 40, 778, { size: 8, color: MUTED });
+  right("DRAFT", 555, 790, { bold: true, size: 14, color: rgb(0.1, 0.45, 0.32) });
+  hr(40, 555, 768);
+
+  const section = (y, title) => {
+    box(40, y - 4, 515, 16, rgb(0.95, 0.96, 0.95));
+    t(title, 46, y, { bold: true, size: 8 });
+  };
+  const row = (y, k, v, o = {}) => {
+    t(k, 46, y, { color: MUTED });
+    t(v, 230, y, o);
+  };
+
+  section(718, "A. PEMASOK");
+  row(700, "Nama Pemasok", "SHENZHEN TECHNOLOGY MANUFACTURING CO., LTD.");
+
+  section(664, "B. IMPORTIR");
+  row(646, "NPWP", "01.234.567.8-041.000");
+  row(634, "Nama Importir", "PT MAJU JAYA INDONESIA", { bold: true });
+
+  section(598, "C. DATA PENGANGKUTAN");
+  row(580, "Nomor B/L", "MAEU123456789", { bold: true });
+  row(568, "Nomor Invoice", "INV-2026-001 tgl 02-11-2026");
+
+  section(524, "D. DATA BARANG & KEMASAN");
+  row(506, "Jumlah dan Jenis Kemasan", packages, { bold: true });
+  row(494, "Berat Kotor (kg)", "12.500,00");
+  row(482, "Berat Bersih (kg)", "11.800,00");
+
+  section(444, "E. DATA HARGA");
+  row(426, "Valuta", "USD");
+  row(414, "Cara Penyerahan (Incoterm)", incoterm, { bold: true });
+  row(402, valueLabel, valueAmount, { bold: true });
+
+  section(360, "F. URAIAN BARANG");
+  t("1  Handheld data terminal HT-200 / HT-350", 46, 336, { size: 8 });
+  t(`Pos Tarif/HS: ${hsCode}`, 310, 336, { size: 8, bold: true });
+  d.footer(`Draft PIB · ${incoterm}`);
+  await save(d.pdf, fileName, `Draft PIB ${incoterm}`);
+}
+
+await makeDraftPibVariant("clean-draft-pib-MAEU123456789.pdf", {
+  hsCode: "8471.30.10",
+  packages: "500 CT (Karton)",
+  incoterm: "FOB",
+  valueLabel: "Nilai FOB",
+  valueAmount: "45.000,00",
+});
+
+await makeDraftPibVariant("incoterm-draft-pib-MAEU123456789.pdf", {
+  hsCode: "8471.30.10",
+  packages: "500 CT (Karton)",
+  incoterm: "CIF",
+  valueLabel: "Total Value",
+  valueAmount: "46.350,00",
+});

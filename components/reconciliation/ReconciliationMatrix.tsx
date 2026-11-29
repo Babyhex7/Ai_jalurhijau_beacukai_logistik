@@ -1,12 +1,13 @@
 "use client";
 
-import { Mail, ChevronRight } from "lucide-react";
+import { Mail, ChevronRight, CheckCircle2 } from "lucide-react";
 import {
   DOCUMENT_SHORT,
   DOCUMENT_TYPES,
   type AuditFinding,
   type CellStatus,
   type DocumentType,
+  type FindingResolution,
   type Severity,
 } from "@/types/audit";
 import { useT } from "@/lib/i18n";
@@ -16,6 +17,7 @@ export type SeverityFilter = "ALL" | "CRITICAL" | "MINOR" | "MATCH" | "REVIEW";
 
 interface Props {
   findings: AuditFinding[];
+  resolutions?: Record<string, FindingResolution>;
   selectedField: string;
   filter: SeverityFilter;
   onFilterChange: (f: SeverityFilter) => void;
@@ -42,6 +44,7 @@ function cellClass(status: CellStatus): string {
 
 export function ReconciliationMatrix({
   findings,
+  resolutions,
   selectedField,
   filter,
   onFilterChange,
@@ -187,7 +190,14 @@ export function ReconciliationMatrix({
                     })}
 
                     <td className="px-3 py-3 align-top">
-                      <SeverityBadge status={finding.severity} />
+                      {resolutions?.[finding.field] ? (
+                        <span className="inline-flex items-center gap-1 rounded bg-[#EDF8F2] px-2 py-0.5 text-[11.5px] font-semibold text-[#12805A]">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {t("Terverifikasi", "Verified")}
+                        </span>
+                      ) : (
+                        <SeverityBadge status={finding.severity} />
+                      )}
                     </td>
 
                     <td className="px-3 py-3 text-right align-top">

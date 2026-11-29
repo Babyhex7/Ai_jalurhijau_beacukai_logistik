@@ -47,5 +47,14 @@ body {
   }
   body {
     background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+  }
+  table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
   }
 }

@@ -9,7 +9,11 @@ import {
   type DocumentType,
   type StageId,
 } from "@/types/audit";
-import { DEMO_SHIPMENT_DOCS } from "@/lib/demo/manifest";
+import {
+  ALL_DEMO_DOCS,
+  DEMO_SCENARIOS,
+  type DemoScenarioId,
+} from "@/lib/demo/manifest";
 import { registerSessionPdfs, saveAudit } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
 import { DocumentUploadCard } from "./DocumentUploadCard";
@@ -52,7 +56,7 @@ export function UploadWorkspace() {
   const wantsDemo = searchParams.get("demo") === "1";
   const [files, setFiles] = useState<Record<DocumentType, File | null>>(emptyFiles);
   const [slotErrors, setSlotErrors] = useState<Record<DocumentType, string | null>>(emptyErrors);
-  const [isDemoLoaded, setIsDemoLoaded] = useState(false);
+  const [loadedScenario, setLoadedScenario] = useState<DemoScenarioId | null>(null);
   const [loadingDemo, setLoadingDemo] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
@@ -62,8 +66,9 @@ export function UploadWorkspace() {
   useEffect(() => {
     if (!wantsDemo) return;
     let cancelled = false;
+    const scenario = DEMO_SCENARIOS[0];
     Promise.all(
-      DEMO_SHIPMENT_DOCS.map(async (entry) => {
+      scenario.docs.map(async (entry) => {
         const res = await fetch(entry.url);
         if (!res.ok) throw new Error(`Could not load demo PDF: ${entry.fileName}`);
         const blob = await res.blob();
@@ -75,7 +80,7 @@ export function UploadWorkspace() {
         const loaded = emptyFiles();
         for (const [dt, f] of pairs) loaded[dt] = f;
         setFiles(loaded);
-        setIsDemoLoaded(true);
+        setLoadedScenario(scenario.id);
       })
       .catch(() => {});
     return () => {
@@ -83,24 +88,25 @@ export function UploadWorkspace() {
     };
   }, [wantsDemo]);
 
-  const loadDemoShipment = async () => {
+  const loadDemoScenario = async (scenarioId: DemoScenarioId = "conflict") => {
+    const scenario = DEMO_SCENARIOS.find((s) => s.id === scenarioId) ?? DEMO_SCENARIOS[0];
     setLoadingDemo(true);
     setGlobalError(null);
     setSlotErrors(emptyErrors());
     try {
       const loaded = emptyFiles();
       await Promise.all(
-        DEMO_SHIPMENT_DOCS.map(async (entry) => {
+        scenario.docs.map(async (entry) => {
           const res = await fetch(entry.url);
-          if (!res.ok) throw new Error(`Could not load demo PDF: ${entry.fileName}`);
+          if (!res.ok) throw new Error(`Could not load sample PDF: ${entry.fileName}`);
           const blob = await res.blob();
           loaded[entry.documentType] = new File([blob], entry.fileName, { type: "application/pdf" });
         }),
       );
       setFiles(loaded);
-      setIsDemoLoaded(true);
+      setLoadedScenario(scenario.id);
     } catch (err) {
-      setGlobalError(err instanceof Error ? err.message : "Failed to load demo shipment PDFs.");
+      setGlobalError(err instanceof Error ? err.message : "Failed to load sample shipment PDFs.");
     } finally {
       setLoadingDemo(false);
     }
@@ -197,20 +203,20 @@ export function UploadWorkspace() {
           <button
             type="button"
             disabled={loadingDemo || analyzing}
-            onClick={loadDemoShipment}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#0E322A] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0E322A] transition-colors hover:bg-[#EAF3EE] disabled:opacity-50"
+            onClick={() => loadDemoScenario("conflict")}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#0F3D2E] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0F3D2E] transition-colors hover:bg-[#EDF8F2] disabled:opacity-50"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
             {loadingDemo
-              ? t("Memuat PDF demo…", "Loading demo PDFs…")
-              : t("Muat Pengiriman Demo", "Load Demo Shipment")}
+              ? t("Memuat contoh…", "Loading sample…")
+              : t("Muat Contoh Pengiriman", "Load Sample Shipment")}
           </button>
 
           <button
             type="button"
             disabled={!readyToAnalyze}
             onClick={handleAnalyze}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0E322A] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#09241E] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#0A2B20] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
           >
             <span>{analyzing ? t("Menganalisis…", "Analyzing…") : t("Analisis Dokumen", "Analyze Documents")}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -218,24 +224,63 @@ export function UploadWorkspace() {
         </div>
       </div>
 
+      {/* 3 Sample Scenarios Selector */}
+      {!analyzing && (
+        <div className="rounded-xl border border-[#DCE6E0] bg-white p-3.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-[12px] font-semibold text-[#4C6158]">
+              {t("Pilih skenario contoh siap uji:", "Quick sample scenarios:")}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {DEMO_SCENARIOS.map((sc) => {
+                const active = loadedScenario === sc.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    disabled={loadingDemo}
+                    onClick={() => loadDemoScenario(sc.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+                      active
+                        ? "border-[#0F3D2E] bg-[#EDF8F2] text-[#0F3D2E]"
+                        : "border-[#DCE6E0] bg-[#F7FAF8] text-[#4C6158] hover:border-[#0F3D2E]/50 hover:bg-white"
+                    }`}
+                  >
+                    <span>{t(sc.labelId, sc.labelEn)}</span>
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[10.5px] font-semibold ${
+                        sc.id === "conflict"
+                          ? "bg-[#FCEEEE] text-[#A82727]"
+                          : sc.id === "incoterm"
+                            ? "bg-[#FDF6E7] text-[#8E560C]"
+                            : "bg-[#E2F5EB] text-[#12805A]"
+                      }`}
+                    >
+                      {t(sc.badgeId, sc.badgeEn)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {loadedScenario && (
+            <div className="mt-2.5 flex items-center gap-2 border-t border-[#EEF3F0] pt-2.5 text-[12px] text-[#0F3D2E]">
+              <FileCheck2 className="h-3.5 w-3.5 shrink-0 text-[#12805A]" />
+              <span>
+                {t(
+                  DEMO_SCENARIOS.find((s) => s.id === loadedScenario)?.summaryId ?? "",
+                  DEMO_SCENARIOS.find((s) => s.id === loadedScenario)?.summaryEn ?? "",
+                )}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
       {globalError && (
         <div className="flex items-start gap-2.5 rounded-md border border-[#E5B4B4] bg-[#FCEEEE] px-4 py-3 text-[13px] text-[#A82727]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{globalError}</span>
-        </div>
-      )}
-
-      {isDemoLoaded && !analyzing && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#C6E4D5] bg-[#EDF8F2] px-4 py-2.5 text-[12.5px] text-[#0F3D2E]">
-          <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 shrink-0 text-[#12805A]" />
-            <span>
-              {t(
-                "Contoh pengiriman termuat (B/L MAEU123456789 · PT Maju Jaya Indonesia). Klik Analisis Dokumen untuk memulai pemeriksaan.",
-                "Sample shipment loaded (B/L MAEU123456789 · PT Maju Jaya Indonesia). Click Analyze Documents to start the audit.",
-              )}
-            </span>
-          </div>
         </div>
       )}
 
@@ -245,9 +290,10 @@ export function UploadWorkspace() {
         <>
           <div className="grid gap-4 md:grid-cols-2">
             {DOCUMENT_TYPES.map((slot) => {
-              const demoEntry = DEMO_SHIPMENT_DOCS.find((d) => d.documentType === slot);
-              const showDemoUrl =
-                demoEntry && files[slot]?.name === demoEntry.fileName ? demoEntry.url : undefined;
+              const demoEntry = ALL_DEMO_DOCS.find(
+                (d) => d.documentType === slot && d.fileName === files[slot]?.name,
+              );
+              const showDemoUrl = demoEntry?.url;
               return (
                 <DocumentUploadCard
                   key={slot}
@@ -258,7 +304,7 @@ export function UploadWorkspace() {
                   disabled={analyzing}
                   onSelect={(s, f) => {
                     setFiles((prev) => ({ ...prev, [s]: f }));
-                    setIsDemoLoaded(false);
+                    setLoadedScenario(null);
                   }}
                   onRemove={(s) => {
                     setFiles((prev) => ({ ...prev, [s]: null }));

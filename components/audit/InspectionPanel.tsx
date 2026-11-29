@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Mail, ExternalLink, Eye, EyeOff } from "lucide-react";
+import { FileText, Mail, ExternalLink, Eye, EyeOff, CheckCircle2, RotateCcw } from "lucide-react";
 import {
   DOCUMENT_LABELS,
   DOCUMENT_TYPES,
   type AuditFinding,
   type AuditReport,
   type DocumentType,
+  type FindingResolution,
 } from "@/types/audit";
 import { FIELD_RULES } from "@/lib/audit-engine/config";
 import { getDocumentPreviewUrl } from "@/lib/store/audits";
@@ -17,13 +18,20 @@ import { SeverityBadge } from "@/components/ui/SeverityBadge";
 interface Props {
   report: AuditReport;
   finding: AuditFinding;
+  resolution?: FindingResolution;
+  onResolve: (field: string, note: string | null) => void;
   onOpenLetter: (finding: AuditFinding, targetDoc: DocumentType) => void;
 }
 
-export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
+export function InspectionPanel({ report, finding, resolution, onResolve, onOpenLetter }: Props) {
   const { t } = useT();
   const [previewDoc, setPreviewDoc] = useState<DocumentType | null>(null);
+  const [noteInput, setNoteInput] = useState("");
   const rule = FIELD_RULES[finding.field];
+  const needsResolution =
+    finding.severity === "CRITICAL" ||
+    finding.severity === "MISSING" ||
+    finding.severity === "NEEDS_REVIEW";
 
   const activeDocRecord = previewDoc
     ? report.documents.find((d) => d.documentType === previewDoc)
@@ -74,6 +82,62 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
                     {t("Buat Surat Koreksi", "Generate Correction Letter")} ({DOCUMENT_LABELS[dt]})
                   </button>
                 ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Interactive Operator Resolution (Human-in-the-Loop) */}
+        {needsResolution && (
+          <div className="no-print rounded-lg border border-[#DCE6E0] bg-[#FAFDFB] p-3.5">
+            {resolution ? (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#12805A]">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {t("Sudah Dikonfirmasi Operator", "Verified by Operator")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onResolve(finding.field, null)}
+                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#6D7F78] hover:text-[#10211B]"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    {t("Batalkan", "Undo")}
+                  </button>
+                </div>
+                {resolution.note && (
+                  <p className="rounded bg-white px-2.5 py-1.5 text-[12px] text-[#4C6158] ring-1 ring-[#E3ECE7]">
+                    {resolution.note}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <div className="text-[11.5px] font-semibold text-[#4C6158]">
+                  {t("Verifikasi Operator (Human-in-the-Loop)", "Operator Verification")}
+                </div>
+                <input
+                  type="text"
+                  value={noteInput}
+                  onChange={(e) => setNoteInput(e.target.value)}
+                  placeholder={t(
+                    "Catatan opsional (mis. B/L revisi diterima dari pelayaran)…",
+                    "Optional note (e.g. Revised B/L confirmed by carrier)…",
+                  )}
+                  className="w-full rounded-md border border-[#C2D4CA] bg-white px-2.5 py-1.5 text-[12px] text-[#10211B] placeholder:text-[#8CA098] focus:border-[#10B981] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResolve(finding.field, noteInput);
+                    setNoteInput("");
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#12805A] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#12805A] transition-colors hover:bg-[#EDF8F2]"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {t("Tandai Sudah Dikonfirmasi", "Mark as Verified")}
+                </button>
               </div>
             )}
           </div>

@@ -9,13 +9,13 @@ import {
   ClipboardCheck,
   Menu,
   X,
-  ShieldCheck,
-  Home,
+  ArrowUpRight,
 } from "lucide-react";
 import type { EngineStatusInfo } from "@/lib/ai/providers/types";
 import { useAudits } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
 import { LangToggle } from "@/components/ui/LangToggle";
+import { JalurHijauLogo } from "@/components/ui/JalurHijauLogo";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -34,7 +34,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       .catch(() => {});
   }, []);
 
-  // Public landing page renders its own clean full-width layout without app sidebar.
   if (pathname === "/") {
     return <>{children}</>;
   }
@@ -52,24 +51,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0F3D2E] text-white">
+    <div className="flex h-full flex-col justify-between border-r border-[#E4ECE7] bg-white text-[#10211B]">
       <div>
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-          <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#10B981] text-[#07221B] shadow-xs">
-              <ShieldCheck className="h-4.5 w-4.5" strokeWidth={2.4} />
-            </span>
-            <div className="leading-tight">
-              <div className="text-[15px] font-bold tracking-tight text-white">JalurHijau</div>
-              <div className="text-[11px] text-emerald-300/80">
-                {t("Audit Pra-PIB", "Pre-Submission Audit")}
-              </div>
-            </div>
+        <div className="flex items-center justify-between border-b border-[#EEF3F0] px-5 py-4.5">
+          <Link href="/" onClick={() => setMobileOpen(false)}>
+            <JalurHijauLogo size={30} subtitle={t("Audit Pra-PIB", "Pre-PIB Audit")} />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded p-1 text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-md p-1 text-[#52665E] hover:bg-[#F5F8F6] hover:text-[#10211B] lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -84,43 +75,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href + item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors ${
                   item.active
-                    ? "bg-[#10B981]/18 text-emerald-200 ring-1 ring-[#10B981]/30"
+                    ? "bg-[#EDF8F2] font-semibold text-[#0F3D2E] ring-1 ring-[#D0E8DC]"
                     : item.muted
-                      ? "text-white/40 hover:bg-white/6 hover:text-white/80"
-                      : "text-white/75 hover:bg-white/8 hover:text-white"
+                      ? "font-medium text-[#9EB0A8] hover:bg-[#F5F8F6] hover:text-[#4C6158]"
+                      : "font-medium text-[#4C6158] hover:bg-[#F5F8F6] hover:text-[#10211B]"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${item.active ? "text-[#10B981]" : ""}`} />
+                <Icon className={`h-4 w-4 shrink-0 ${item.active ? "text-[#12805A]" : "text-[#6D7F78]"}`} />
                 <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-4 px-3">
+        <div className="mt-5 border-t border-[#EEF3F0] px-3 pt-4">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-[12px] text-white/55 transition-colors hover:bg-white/6 hover:text-white/85"
+            className="flex items-center justify-between rounded-lg px-3 py-1.5 text-[12px] font-medium text-[#6D7F78] transition-colors hover:bg-[#F5F8F6] hover:text-[#10211B]"
           >
-            <Home className="h-3.5 w-3.5" />
-            <span>{t("Halaman Utama", "Back to Landing")}</span>
+            <span>{t("Halaman Utama", "Product Home")}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-white/10 p-4">
+      <div className="space-y-3 border-t border-[#EEF3F0] p-4">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-white/60">{t("Bahasa", "Language")}</span>
-          <LangToggle dark />
+          <span className="text-[11.5px] font-medium text-[#6D7F78]">{t("Bahasa", "Language")}</span>
+          <LangToggle />
         </div>
 
         <Link
           href="/status"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[11.5px] text-white/65 transition-colors hover:bg-white/8 hover:text-white"
+          className="flex items-center justify-between rounded-lg bg-[#F5F8F6] px-2.5 py-2 text-[11.5px] font-medium text-[#4C6158] transition-colors hover:bg-[#EDF8F2] hover:text-[#0F3D2E]"
         >
           <span className="inline-flex items-center gap-2 truncate">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" />
@@ -129,7 +120,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </span>
         </Link>
-        <p className="text-[10.5px] leading-relaxed text-white/45">
+
+        <p className="text-[10.5px] leading-relaxed text-[#7F918A]">
           {t(
             "Alat bantu verifikasi. Tidak terafiliasi dengan DJBC atau CEISA.",
             "Decision-support tool. Not affiliated with DJBC or CEISA.",
@@ -140,7 +132,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-[#F7FAF8]">
       <aside className="no-print hidden w-60 shrink-0 lg:fixed lg:inset-y-0 lg:block">
         {SidebarContent}
       </aside>
@@ -150,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="w-64 shrink-0 shadow-xl">{SidebarContent}</div>
           <button
             type="button"
-            className="flex-1 bg-black/40"
+            className="flex-1 bg-black/35"
             aria-label="Close menu overlay"
             onClick={() => setMobileOpen(false)}
           />
@@ -158,28 +150,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-60">
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#DCE6E0] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#E4ECE7] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md p-1.5 text-[#13221D] hover:bg-[#EAF3EE]"
+              className="rounded-md p-1.5 text-[#10211B] hover:bg-[#F5F8F6]"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <Link href="/" className="flex items-center gap-1.5 text-sm font-bold text-[#0E322A]">
-              <span className="flex h-6 w-6 items-center justify-center rounded bg-[#10B981] text-[#07221B]">
-                <ShieldCheck className="h-3.5 w-3.5" />
-              </span>
-              JalurHijau
+            <Link href="/">
+              <JalurHijauLogo size={26} />
             </Link>
           </div>
           <div className="flex items-center gap-2">
             <LangToggle />
             <Link
               href="/workspace"
-              className="rounded-md bg-[#0E322A] px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-lg bg-[#0F3D2E] px-3 py-1.5 text-xs font-semibold text-white"
             >
               {t("Audit Baru", "New Audit")}
             </Link>

@@ -143,6 +143,11 @@ export interface AuditSummary {
   needsReview: number;
 }
 
+export interface FindingResolution {
+  resolvedAt: string;
+  note: string;
+}
+
 export interface AuditReport {
   id: string;
   reference: string;
@@ -156,6 +161,7 @@ export interface AuditReport {
   status: AuditStatus;
   risk: RiskAssessment;
   thresholds: { weightTolerancePct: number; minConfidence: number };
+  resolutions?: Record<string, FindingResolution>;
 }
 
 export type AnalyzeEvent =

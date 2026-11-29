@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, ArrowRight, FileText, Mail, Check, AlertCircle } from "lucide-react";
+import { ArrowRight, FileText, Mail, Check, AlertCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { LangToggle } from "@/components/ui/LangToggle";
+import { JalurHijauLogo } from "@/components/ui/JalurHijauLogo";
 
 type RowKey = "gross" | "hs" | "pkgs" | "consignee";
 
@@ -97,11 +98,8 @@ export function LandingPage() {
       {/* Minimal Crisp Header */}
       <header className="sticky top-0 z-40 border-b border-[#E6EDE9] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F3D2E] text-[#34D399]">
-              <ShieldCheck className="h-4 w-4" strokeWidth={2.3} />
-            </span>
-            <span className="text-[15.5px] font-bold tracking-tight text-[#0F3D2E]">JalurHijau</span>
+          <Link href="/">
+            <JalurHijauLogo size={28} />
           </Link>
 
           <nav className="hidden items-center gap-7 text-[13.5px] font-medium text-[#52665E] md:flex">
