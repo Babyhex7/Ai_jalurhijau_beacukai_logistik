@@ -48,7 +48,7 @@ export default function SystemStatusPage() {
             </span>
           </div>
           <p className="mt-2 font-mono text-[11.5px] text-[#53605B]">
-            Model: {status?.providers.gemini.model ?? "gemini-2.0-flash"}
+            Model: {status?.providers.gemini.model ?? "gemini-3.1-flash-lite"}
           </p>
           <p className="mt-1 text-[12px] text-[#66736E]">
             {status?.providers.gemini.status ?? "Checking…"}
