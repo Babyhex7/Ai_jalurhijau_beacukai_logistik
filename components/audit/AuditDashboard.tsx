@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Plus, AlertTriangle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Printer, Plus, AlertTriangle, ShieldCheck } from "lucide-react";
 import type { AuditFinding, DocumentType } from "@/types/audit";
 import { useAudits, useIsClient } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
@@ -68,16 +68,6 @@ export function AuditDashboard({ id }: { id: string }) {
 
   const hasFallbackReason = report.documents.find((d) => d.fallbackReason)?.fallbackReason;
 
-  const handleExportJson = () => {
-    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${report.reference}-audit-report.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8">
       {/* Breadcrumb & Header */}
@@ -113,11 +103,11 @@ export function AuditDashboard({ id }: { id: string }) {
         <div className="no-print flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleExportJson}
+            onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D4CA] bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#10211B] hover:bg-[#F5FAF7]"
           >
-            <Download className="h-3.5 w-3.5" />
-            {t("Unduh JSON", "Export JSON")}
+            <Printer className="h-3.5 w-3.5" />
+            {t("Cetak Laporan / PDF", "Print Report / PDF")}
           </button>
           <Link
             href="/workspace"
