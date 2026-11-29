@@ -6,26 +6,33 @@ import { DOCUMENT_LABELS, type DocumentType } from "@/types/audit";
 import { formatBytes, validatePdfClient } from "@/lib/validation/upload";
 import { useT } from "@/lib/i18n";
 
-const SLOT_HINTS: Record<DocumentType, { issuerId: string; issuerEn: string; fields: string }> = {
+const SLOT_HINTS: Record<
+  DocumentType,
+  { issuerId: string; issuerEn: string; fieldsId: string; fieldsEn: string }
+> = {
   commercial_invoice: {
     issuerId: "Diterbitkan oleh Supplier",
     issuerEn: "Issued by Supplier",
-    fields: "B/L, Importer, HS Code, Weights, Packages, Value",
+    fieldsId: "Nomor B/L, Importir, HS Code, Berat, Kemasan, Nilai Transaksi",
+    fieldsEn: "B/L, Importer, HS Code, Weights, Packages, Declared Value",
   },
   packing_list: {
     issuerId: "Diterbitkan oleh Supplier",
     issuerEn: "Issued by Supplier",
-    fields: "B/L, Consignee, HS Code, Gross & Net Weight, Packages",
+    fieldsId: "Nomor B/L, Consignee, HS Code, Berat Kotor & Bersih, Kemasan",
+    fieldsEn: "B/L, Consignee, HS Code, Gross & Net Weight, Packages",
   },
   bill_of_lading: {
     issuerId: "Diterbitkan oleh Pelayaran / Forwarder",
     issuerEn: "Issued by Shipping Line",
-    fields: "B/L Number, Consignee, Gross Weight, Packages",
+    fieldsId: "Nomor B/L, Consignee, Berat Kotor, Jumlah Kemasan",
+    fieldsEn: "B/L Number, Consignee, Gross Weight, Packages",
   },
   draft_pib: {
     issuerId: "Disiapkan oleh PPJK (BC 2.0)",
     issuerEn: "Prepared by PPJK (BC 2.0)",
-    fields: "All 7 declaration fields checked before CEISA",
+    fieldsId: "Seluruh 7 bidang pemberitahuan dicek sebelum pengajuan CEISA",
+    fieldsEn: "All 7 declaration fields checked before CEISA submission",
   },
 };
 
@@ -190,7 +197,9 @@ export function DocumentUploadCard({
         )}
       </div>
 
-      <p className="mt-3 border-t border-[#EEF3F0] pt-2.5 text-[11px] text-[#6D7F78]">{hint.fields}</p>
+      <p className="mt-3 border-t border-[#EEF3F0] pt-2.5 text-[11px] text-[#6D7F78]">
+        {t(hint.fieldsId, hint.fieldsEn)}
+      </p>
     </div>
   );
 }

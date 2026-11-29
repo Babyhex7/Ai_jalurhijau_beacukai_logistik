@@ -2,7 +2,7 @@ import { EXTRACTION_SYSTEM_PROMPT, GEMINI_RESPONSE_SCHEMA, parseAndValidateExtra
 import type { DocumentExtractionProvider, ExtractionInput, ExtractionOutput } from "./types";
 
 const DEFAULT_MODEL = "gemini-3.1-flash-lite";
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = 10_000;
 
 export class GeminiProvider implements DocumentExtractionProvider {
   readonly id = "gemini" as const;

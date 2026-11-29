@@ -91,35 +91,36 @@ export async function POST(request: Request) {
           detail: `${parsedList.reduce((sum, x) => sum + x.parsed.pageCount, 0)} page(s) read across 4 files`,
         });
 
-        // Stage 2: Identify & Stage 3: Extract
-        send({ type: "stage", stage: "identify", status: "active", detail: "Identifying document types and layout structure" });
-        send({ type: "stage", stage: "extract", status: "active", detail: "Extracting structured shipment fields" });
+        // Stage 2: Identify & Stage 3: Extract (in parallel across all 4 documents for speed)
+        send({ type: "stage", stage: "identify", status: "active" });
+        send({ type: "stage", stage: "extract", status: "active" });
 
-        const documents: ShipmentDocument[] = [];
-        for (const item of parsedList) {
-          const doc = await extractDocument({
-            bytes: item.bytes,
-            fileName: item.file.name,
-            fileSize: item.file.size,
-            slotType: item.slot,
-            parsed: item.parsed,
-            requestedProvider: engineRequested,
-          });
-          documents.push(doc);
-          send({
-            type: "doc",
-            documentType: item.slot,
-            status: doc.extractionStatus === "failed" ? "failed" : "done",
-            method: doc.method,
-            detail:
-              doc.extractionStatus === "failed"
-                ? doc.error ?? "Extraction failed"
-                : `${doc.method === "rules" ? "Deterministic parser" : doc.model ?? doc.method} · ${doc.durationMs}ms`,
-          });
-        }
+        const documents: ShipmentDocument[] = await Promise.all(
+          parsedList.map(async (item) => {
+            const doc = await extractDocument({
+              bytes: item.bytes,
+              fileName: item.file.name,
+              fileSize: item.file.size,
+              slotType: item.slot,
+              parsed: item.parsed,
+              requestedProvider: engineRequested,
+            });
+            send({
+              type: "doc",
+              documentType: item.slot,
+              status: doc.extractionStatus === "failed" ? "failed" : "done",
+              method: doc.method,
+              detail:
+                doc.extractionStatus === "failed"
+                  ? doc.error ?? "Extraction failed"
+                  : `${doc.durationMs}ms`,
+            });
+            return doc;
+          }),
+        );
 
-        send({ type: "stage", stage: "identify", status: "done", detail: "Document types verified" });
-        send({ type: "stage", stage: "extract", status: "done", detail: "Structured fields extracted & schema-validated" });
+        send({ type: "stage", stage: "identify", status: "done" });
+        send({ type: "stage", stage: "extract", status: "done" });
 
         // Stage 4: Normalize
         send({ type: "stage", stage: "normalize", status: "active", detail: "Normalizing weights, HS codes, B/L references & party names" });

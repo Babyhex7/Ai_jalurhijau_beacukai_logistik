@@ -68,7 +68,6 @@ export function ProcessingPanel({ stages, docs }: Props) {
                   >
                     {stage.label}
                   </div>
-                  {st.detail && <div className="mt-0.5 text-[12px] text-[#52665E]">{st.detail}</div>}
                 </div>
               </li>
             );

@@ -134,10 +134,13 @@ export function AuditDashboard({ id }: { id: string }) {
         </div>
       </div>
 
-      {/* Only surface a notice if AI fell back to offline parser */}
+      {/* Only surface a clean localized notice if AI fell back to offline parser */}
       {hasFallbackReason && (
         <div className="rounded-lg border border-[#EED7A7] bg-[#FDF6E7] px-4 py-2.5 text-[12px] text-[#8E560C]">
-          {hasFallbackReason}
+          {t(
+            "Layanan Cloud AI sedang sibuk — dokumen tetap berhasil diproses otomatis menggunakan parser deterministik cadangan.",
+            "Cloud AI was temporarily busy — documents were automatically processed using the deterministic fallback parser.",
+          )}
         </div>
       )}
 
