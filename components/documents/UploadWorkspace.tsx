@@ -183,8 +183,8 @@ export function UploadWorkspace() {
   return (
     <div className="space-y-6">
       {/* Header toolbar */}
-      <div className="flex flex-col gap-4 border-b border-[#DCE6E0] pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-4 border-b border-[#DCE6E0] pb-5 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0 max-w-xl">
           <p className="text-[12px] font-semibold text-[#12805A]">
             {t("Ruang Kerja Audit Pra-Pengajuan", "Pre-Submission Audit Workspace")}
           </p>
@@ -199,14 +199,14 @@ export function UploadWorkspace() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:flex-nowrap">
           <button
             type="button"
             disabled={loadingDemo || analyzing}
             onClick={() => loadDemoScenario("conflict")}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#0F3D2E] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0F3D2E] transition-colors hover:bg-[#EDF8F2] disabled:opacity-50"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#0F3D2E] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0F3D2E] transition-colors hover:bg-[#EDF8F2] disabled:opacity-50"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
             {loadingDemo
               ? t("Memuat contoh…", "Loading sample…")
               : t("Muat Contoh Pengiriman", "Load Sample Shipment")}
@@ -216,10 +216,10 @@ export function UploadWorkspace() {
             type="button"
             disabled={!readyToAnalyze}
             onClick={handleAnalyze}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#0A2B20] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F3D2E] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#0A2B20] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
           >
             <span>{analyzing ? t("Menganalisis…", "Analyzing…") : t("Analisis Dokumen", "Analyze Documents")}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </button>
         </div>
       </div>

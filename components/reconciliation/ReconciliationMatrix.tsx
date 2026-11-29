@@ -51,7 +51,7 @@ export function ReconciliationMatrix({
   onSelect,
   onOpenLetter,
 }: Props) {
-  const { t } = useT();
+  const { t, fieldLabel } = useT();
 
   const counts = {
     ALL: findings.length,
@@ -157,7 +157,7 @@ export function ReconciliationMatrix({
                   >
                     <td className="px-4 py-3 font-medium text-[#10211B]">
                       <div className="flex items-center gap-1.5">
-                        <span>{finding.label}</span>
+                        <span>{fieldLabel(finding.field)}</span>
                         {isSelected && <ChevronRight className="h-3.5 w-3.5 text-[#10B981]" />}
                       </div>
                     </td>

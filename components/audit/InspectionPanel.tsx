@@ -24,7 +24,7 @@ interface Props {
 }
 
 export function InspectionPanel({ report, finding, resolution, onResolve, onOpenLetter }: Props) {
-  const { t } = useT();
+  const { t, fieldLabel } = useT();
   const [previewDoc, setPreviewDoc] = useState<DocumentType | null>(null);
   const [noteInput, setNoteInput] = useState("");
   const rule = FIELD_RULES[finding.field];
@@ -46,7 +46,7 @@ export function InspectionPanel({ report, finding, resolution, onResolve, onOpen
     <aside className="rounded-xl border border-[#DCE6E0] bg-white">
       <div className="border-b border-[#DCE6E0] px-4 py-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[14.5px] font-semibold text-[#10211B]">{finding.label}</h3>
+          <h3 className="text-[14.5px] font-semibold text-[#10211B]">{fieldLabel(finding.field)}</h3>
           <SeverityBadge status={finding.severity} />
         </div>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4C6158]">{finding.explanation}</p>

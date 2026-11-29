@@ -15,6 +15,12 @@ interface Props {
   status: AuditStatus;
 }
 
+const RISK_LABEL_I18N: Record<"delay" | "revision" | "administrative", { id: string; en: string }> = {
+  delay: { id: "Estimasi biaya keterlambatan", en: "Estimated delay cost" },
+  revision: { id: "Biaya revisi dokumen", en: "Document revision cost" },
+  administrative: { id: "Eksposur administratif", en: "Administrative exposure" },
+};
+
 export function RiskExposureCard({ risk: initialRisk, findings, status }: Props) {
   const { t } = useT();
   const [expanded, setExpanded] = useState(false);
@@ -71,7 +77,19 @@ export function RiskExposureCard({ risk: initialRisk, findings, status }: Props)
             </div>
           )}
 
-          <p className="mt-1 text-[12.5px] text-[#4A5F57]">{risk.message}</p>
+          <p className="mt-1 text-[12.5px] text-[#4A5F57]">
+            {risk.status === "estimated"
+              ? t(
+                  "Estimasi indikatif berdasarkan asumsi yang ditampilkan. Bukan perhitungan sanksi resmi bea cukai.",
+                  "Indicative estimate based on the assumptions shown. Not an official customs penalty calculation.",
+                )
+              : risk.status === "none"
+                ? t(
+                    "Tidak ada temuan kritis — tidak ada eksposur yang diatribusikan. Item minor tetap perlu dicek manual.",
+                    "No critical discrepancies — no exposure attributed. Minor or review items should still be checked manually.",
+                  )
+                : risk.message}
+          </p>
         </div>
 
         {risk.components.length > 0 && (
@@ -164,7 +182,9 @@ export function RiskExposureCard({ risk: initialRisk, findings, status }: Props)
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {risk.components.map((c) => (
             <div key={c.key} className="rounded-lg border border-[#E6EFEA] bg-[#F5F8F6]/70 px-3.5 py-2.5">
-              <div className="text-[11.5px] font-medium text-[#4A5F57]">{c.label}</div>
+              <div className="text-[11.5px] font-medium text-[#4A5F57]">
+                {t(RISK_LABEL_I18N[c.key].id, RISK_LABEL_I18N[c.key].en)}
+              </div>
               <div className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-[#13221D]">
                 {idr(c.amountIdr)}
               </div>
@@ -183,7 +203,7 @@ export function RiskExposureCard({ risk: initialRisk, findings, status }: Props)
           {risk.components.map((c) => (
             <div key={c.key} className="rounded-lg border border-[#DCE6E0] p-3">
               <div className="flex items-center justify-between font-medium text-[#13221D]">
-                <span>{c.label}</span>
+                <span>{t(RISK_LABEL_I18N[c.key].id, RISK_LABEL_I18N[c.key].en)}</span>
                 <span className="font-mono tabular-nums">{idr(c.amountIdr)}</span>
               </div>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[#4A5F57]">
