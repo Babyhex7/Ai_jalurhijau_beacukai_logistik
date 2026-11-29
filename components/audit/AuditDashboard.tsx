@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Download, Plus, AlertTriangle, Cpu, ShieldCheck } from "lucide-react";
 import { DOCUMENT_SHORT, type AuditFinding, type DocumentType } from "@/types/audit";
 import { useAudits, useIsClient } from "@/lib/store/audits";
+import { useT } from "@/lib/i18n";
 import { AuditStatusBadge } from "@/components/ui/SeverityBadge";
 import { ReconciliationMatrix, type SeverityFilter } from "@/components/reconciliation/ReconciliationMatrix";
 import { InspectionPanel } from "./InspectionPanel";
@@ -12,6 +13,7 @@ import { RiskExposureCard } from "./RiskExposureCard";
 import { CorrectionLetterModal } from "@/components/correction-letter/CorrectionLetterModal";
 
 export function AuditDashboard({ id }: { id: string }) {
+  const { t } = useT();
   const isClient = useIsClient();
   const audits = useAudits();
   const report = audits.find((a) => a.id === id) ?? null;
@@ -78,10 +80,10 @@ export function AuditDashboard({ id }: { id: string }) {
       {/* Breadcrumb & Header */}
       <div className="flex flex-col gap-4 border-b border-[#E2E6E3] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-[12px] text-[#66736E]">
-            <Link href="/" className="inline-flex items-center gap-1 hover:text-[#123B32]">
+          <div className="flex items-center gap-2 text-[12px] text-[#6D7F78]">
+            <Link href="/overview" className="inline-flex items-center gap-1 hover:text-[#0E322A]">
               <ArrowLeft className="h-3.5 w-3.5" />
-              Overview
+              {t("Ringkasan", "Overview")}
             </Link>
             <span>/</span>
             <span className="font-mono">{report.reference}</span>
@@ -179,7 +181,7 @@ export function AuditDashboard({ id }: { id: string }) {
       </div>
 
       {/* Rupiah at Risk */}
-      <RiskExposureCard risk={report.risk} />
+      <RiskExposureCard risk={report.risk} findings={report.findings} status={report.status} />
 
       {/* Main Split: Reconciliation Matrix + Evidence Inspection Panel */}
       <div className="grid gap-6 xl:grid-cols-12">

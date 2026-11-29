@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Sparkles, AlertCircle, FileCheck2, Info } from "lucide-react";
 import {
   DOCUMENT_TYPES,
@@ -13,6 +13,7 @@ import {
 import type { EngineStatusInfo } from "@/lib/ai/providers/types";
 import { DEMO_SHIPMENT_DOCS } from "@/lib/demo/manifest";
 import { registerSessionPdfs, saveAudit } from "@/lib/store/audits";
+import { useT } from "@/lib/i18n";
 import { DocumentUploadCard } from "./DocumentUploadCard";
 import { ProcessingPanel, type DocProgress, type StageProgress } from "./ProcessingPanel";
 
@@ -48,6 +49,9 @@ const initialDocs = (): Record<DocumentType, DocProgress> => ({
 
 export function UploadWorkspace() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { t } = useT();
+  const wantsDemo = searchParams.get("demo") === "1";
   const [files, setFiles] = useState<Record<DocumentType, File | null>>(emptyFiles);
   const [slotErrors, setSlotErrors] = useState<Record<DocumentType, string | null>>(emptyErrors);
   const [isDemoLoaded, setIsDemoLoaded] = useState(false);
@@ -65,6 +69,30 @@ export function UploadWorkspace() {
       .then((d: EngineStatusInfo | null) => d && setEngineInfo(d))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!wantsDemo) return;
+    let cancelled = false;
+    Promise.all(
+      DEMO_SHIPMENT_DOCS.map(async (entry) => {
+        const res = await fetch(entry.url);
+        if (!res.ok) throw new Error(`Could not load demo PDF: ${entry.fileName}`);
+        const blob = await res.blob();
+        return [entry.documentType, new File([blob], entry.fileName, { type: "application/pdf" })] as const;
+      }),
+    )
+      .then((pairs) => {
+        if (cancelled) return;
+        const loaded = emptyFiles();
+        for (const [dt, f] of pairs) loaded[dt] = f;
+        setFiles(loaded);
+        setIsDemoLoaded(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [wantsDemo]);
 
   const loadDemoShipment = async () => {
     setLoadingDemo(true);
@@ -160,16 +188,19 @@ export function UploadWorkspace() {
   return (
     <div className="space-y-6">
       {/* Header toolbar */}
-      <div className="flex flex-col gap-4 border-b border-[#E2E6E3] pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#DCE6E0] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[12px] font-medium uppercase tracking-wider text-[#17845B]">
-            Pre-Submission Audit Workspace
+          <p className="text-[12px] font-semibold text-[#12805A]">
+            {t("Ruang Kerja Audit Pra-Pengajuan", "Pre-Submission Audit Workspace")}
           </p>
-          <h1 className="mt-1 text-[22px] font-semibold tracking-tight text-[#1E2925]">
-            Upload four shipment documents
+          <h1 className="mt-1 text-[22px] font-bold tracking-tight text-[#13221D]">
+            {t("Unggah empat dokumen pengiriman", "Upload four shipment documents")}
           </h1>
-          <p className="mt-1 text-[13.5px] text-[#53605B]">
-            Verify Commercial Invoice, Packing List, Bill of Lading, and Draft PIB before submitting to CEISA.
+          <p className="mt-1 text-[13.5px] text-[#4A5F57]">
+            {t(
+              "Periksa konsistensi Commercial Invoice, Packing List, Bill of Lading, dan Draft PIB sebelum dikirim ke CEISA.",
+              "Verify Commercial Invoice, Packing List, Bill of Lading, and Draft PIB before submitting to CEISA.",
+            )}
           </p>
         </div>
 
@@ -178,19 +209,21 @@ export function UploadWorkspace() {
             type="button"
             disabled={loadingDemo || analyzing}
             onClick={loadDemoShipment}
-            className="inline-flex items-center gap-2 rounded-md border border-[#123B32] bg-white px-3.5 py-2 text-[13px] font-medium text-[#123B32] transition-colors hover:bg-[#EDF7F2] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#0E322A] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0E322A] transition-colors hover:bg-[#EAF3EE] disabled:opacity-50"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#17845B]" />
-            {loadingDemo ? "Loading demo PDFs…" : "Load Demo Shipment"}
+            <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
+            {loadingDemo
+              ? t("Memuat PDF demo…", "Loading demo PDFs…")
+              : t("Muat Pengiriman Demo", "Load Demo Shipment")}
           </button>
 
           <button
             type="button"
             disabled={!readyToAnalyze}
             onClick={handleAnalyze}
-            className="inline-flex items-center gap-2 rounded-md bg-[#123B32] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#0D2C25] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0E322A] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#09241E] disabled:cursor-not-allowed disabled:bg-[#9BA6A0]"
           >
-            <span>{analyzing ? "Analyzing…" : "Analyze Documents"}</span>
+            <span>{analyzing ? t("Menganalisis…", "Analyzing…") : t("Analisis Dokumen", "Analyze Documents")}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>

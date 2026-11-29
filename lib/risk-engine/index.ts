@@ -1,10 +1,10 @@
 import { DOCUMENT_LABELS, DOCUMENT_TYPES, type AuditFinding, type AuditStatus, type DocumentType, type RiskAssessment } from "@/types/audit";
-import { RISK_ASSUMPTIONS } from "./assumptions";
+import { RISK_ASSUMPTIONS, type RiskAssumptions } from "./assumptions";
 
 export const idr = (n: number) => `Rp${Math.round(n).toLocaleString("id-ID")}`;
 
 /** Transparent, deterministic indicative exposure estimate. */
-export function assessRisk(findings: AuditFinding[], status: AuditStatus, a = RISK_ASSUMPTIONS): RiskAssessment {
+export function assessRisk(findings: AuditFinding[], status: AuditStatus, a: RiskAssumptions = RISK_ASSUMPTIONS): RiskAssessment {
   const critical = findings.filter((f) => f.severity === "CRITICAL");
   const base = { assumptionsLabel: a.label };
 

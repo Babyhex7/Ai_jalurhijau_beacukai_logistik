@@ -5,7 +5,17 @@ import type { DocumentType } from "@/types/audit";
  * Replace with company-specific figures (terminal tariffs, forwarder
  * amendment fees, internal cost rates) before relying on the estimate.
  */
-export const RISK_ASSUMPTIONS = {
+export interface RiskAssumptions {
+  label: string;
+  containers: number;
+  containerType: string;
+  dailyPortCostIdr: number;
+  correctionLeadDays: Record<DocumentType, number>;
+  revisionCostIdr: Record<DocumentType, number>;
+  adminExposurePerDeclarationFindingIdr: number;
+}
+
+export const RISK_ASSUMPTIONS: RiskAssumptions = {
   label: "Synthetic demo assumptions — replace with your own operating costs",
   containers: 1,
   containerType: "40' HC",
@@ -31,4 +41,4 @@ export const RISK_ASSUMPTIONS = {
    * any duty shortfall and are determined only by DJBC.
    */
   adminExposurePerDeclarationFindingIdr: 5_000_000,
-} as const;
+};
