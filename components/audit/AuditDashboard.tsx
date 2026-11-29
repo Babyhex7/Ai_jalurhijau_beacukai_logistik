@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Plus, AlertTriangle, Cpu, ShieldCheck } from "lucide-react";
-import { DOCUMENT_SHORT, type AuditFinding, type DocumentType } from "@/types/audit";
+import { ArrowLeft, Download, Plus, AlertTriangle, ShieldCheck } from "lucide-react";
+import type { AuditFinding, DocumentType } from "@/types/audit";
 import { useAudits, useIsClient } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
 import { AuditStatusBadge } from "@/components/ui/SeverityBadge";
@@ -66,7 +66,6 @@ export function AuditDashboard({ id }: { id: string }) {
   const selectedFinding =
     report.findings.find((f) => f.field === activeField) ?? report.findings[0];
 
-  const usedRulesFallback = report.documents.some((d) => d.method === "rules");
   const hasFallbackReason = report.documents.find((d) => d.fallbackReason)?.fallbackReason;
 
   const handleExportJson = () => {
@@ -130,33 +129,12 @@ export function AuditDashboard({ id }: { id: string }) {
         </div>
       </div>
 
-      {/* Extraction provenance banner */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE6E0] bg-white px-4 py-2.5 text-[12px]">
-        <div className="flex flex-wrap items-center gap-2 text-[#4C6158]">
-          <Cpu className="h-3.5 w-3.5 text-[#0F3D2E]" />
-          <span className="font-semibold text-[#10211B]">
-            {t("Sumber ekstraksi:", "Extraction provenance:")}
-          </span>
-          {report.documents.map((d) => (
-            <span
-              key={d.documentType}
-              className="rounded-md bg-[#F5FAF7] px-2 py-0.5 font-mono text-[11px] text-[#10211B] ring-1 ring-[#DCE6E0]"
-            >
-              {DOCUMENT_SHORT[d.documentType]}:{" "}
-              {d.method === "rules" ? t("Parser Deterministik", "Deterministic Parser") : d.model ?? d.method}
-            </span>
-          ))}
+      {/* Only surface a notice if AI fell back to offline parser */}
+      {hasFallbackReason && (
+        <div className="rounded-lg border border-[#EED7A7] bg-[#FDF6E7] px-4 py-2.5 text-[12px] text-[#8E560C]">
+          {hasFallbackReason}
         </div>
-        {usedRulesFallback && (
-          <span className="text-[11.5px] text-[#8E560C]">
-            {hasFallbackReason ??
-              t(
-                "Mode demo: diekstrak dengan parser teks PDF deterministik (bukan AI).",
-                "Demo mode: extracted with deterministic PDF text parser (no AI key configured).",
-              )}
-          </span>
-        )}
-      </div>
+      )}
 
       {/* KPI Summary Row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

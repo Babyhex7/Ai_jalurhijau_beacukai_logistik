@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   FilePlus2,
   ClipboardCheck,
-  Activity,
   Menu,
   X,
   ShieldCheck,
@@ -45,12 +44,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: "/workspace", label: t("Audit Baru", "New Audit"), icon: FilePlus2, active: pathname === "/workspace" },
     {
       href: latestAuditId ? `/audit/${latestAuditId}` : "/workspace",
-      label: t("Hasil Audit", "Audit Workspace"),
+      label: t("Hasil Audit", "Audit Results"),
       icon: ClipboardCheck,
       active: pathname.startsWith("/audit/"),
       muted: !latestAuditId,
     },
-    { href: "/status", label: t("Mesin & Panduan", "System & Guide"), icon: Activity, active: pathname === "/status" },
   ];
 
   const SidebarContent = (
@@ -122,20 +120,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/status"
           onClick={() => setMobileOpen(false)}
-          className="block rounded-lg border border-white/12 bg-white/5 px-3 py-2.5 transition-colors hover:bg-white/10"
+          className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[11.5px] text-white/60 transition-colors hover:bg-white/8 hover:text-white"
         >
-          <div className="flex items-center gap-2 text-[11px] font-medium text-emerald-300/90">
-            <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-            <span>{t("Status Mesin", "Engine Status")}</span>
-          </div>
-          <div className="mt-1 truncate text-[12px] font-medium text-white">
-            {engine ? engine.activeLabel : t("Memeriksa mesin…", "Checking engine…")}
-          </div>
-          <div className="mt-0.5 truncate text-[11px] text-white/60">
-            {engine?.providers.netra.configured
-              ? "Netra Runtime Connected"
-              : t("Private Runtime Siap — Pending", "Private Runtime Ready — Pending")}
-          </div>
+          <span className="inline-flex items-center gap-2 truncate">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" />
+            <span className="truncate">
+              {engine ? engine.activeLabel : t("Siap", "Ready")}
+            </span>
+          </span>
         </Link>
         <p className="text-[10.5px] leading-relaxed text-white/45">
           {t(
