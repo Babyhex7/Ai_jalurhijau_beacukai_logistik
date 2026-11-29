@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { AppShell } from "@/components/layout/AppShell";
+import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-mono-code",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "JalurHijau — Pre-Submission Import Document Audit",
+  description:
+    "AI-powered pre-submission document auditing for Indonesian importers and PPJK teams. Periksa Sebelum Dikirim. Cegah Sebelum Terlambat.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${jakarta.variable} ${geistMono.variable} h-full`}>
+      <body className="min-h-full bg-[#F7F8F5] text-[#1E2925] antialiased">
+        <Suspense fallback={<div className="min-h-screen bg-[#F7F8F5]" />}>
+          <AppShell>{children}</AppShell>
+        </Suspense>
+      </body>
+    </html>
+  );
+}
