@@ -1,23 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { ArrowRight, FilePlus2, Sparkles, Trash2, CheckCircle2, ShieldAlert } from "lucide-react";
-import type { AuditReport } from "@/types/audit";
-import { deleteAudit, listAudits } from "@/lib/store/audits";
+import { deleteAudit, useAudits } from "@/lib/store/audits";
 import { AuditStatusBadge } from "@/components/ui/SeverityBadge";
 import { idr } from "@/lib/risk-engine";
 
 export default function OverviewPage() {
-  const [audits, setAudits] = useState<AuditReport[]>([]);
-
-  useEffect(() => {
-    setAudits(listAudits());
-  }, []);
+  const audits = useAudits();
 
   const handleDelete = (id: string) => {
     deleteAudit(id);
-    setAudits(listAudits());
   };
 
   return (

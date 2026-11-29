@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X, Copy, Check, Download, Printer, ShieldAlert } from "lucide-react";
 import { DOCUMENT_LABELS, type AuditFinding, type AuditReport, type DocumentType } from "@/types/audit";
 import { generateCorrectionLetter, type LetterLanguage } from "@/lib/letter-generator";
@@ -22,13 +22,15 @@ export function CorrectionLetterModal({ report, finding, initialTargetDoc, onClo
   const [fileName, setFileName] = useState(initialDraft.fileName);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const draft = generateCorrectionLetter(report, finding, targetDoc, lang);
+  const rebuildDraft = (nextDoc: DocumentType, nextLang: LetterLanguage) => {
+    const draft = generateCorrectionLetter(report, finding, nextDoc, nextLang);
+    setTargetDoc(nextDoc);
+    setLang(nextLang);
     setSubject(draft.subject);
     setBody(draft.body);
     setRecipient(draft.recipientType);
     setFileName(draft.fileName);
-  }, [report, finding, targetDoc, lang]);
+  };
 
   const fullText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
 
@@ -94,7 +96,7 @@ export function CorrectionLetterModal({ report, finding, initialTargetDoc, onClo
             {finding.deviatingDocuments.length > 1 && (
               <select
                 value={targetDoc}
-                onChange={(e) => setTargetDoc(e.target.value as DocumentType)}
+                onChange={(e) => rebuildDraft(e.target.value as DocumentType, lang)}
                 className="rounded border border-[#D4DBD6] bg-white px-2 py-0.5 text-[12px]"
               >
                 {finding.deviatingDocuments.map((dt) => (
@@ -109,7 +111,7 @@ export function CorrectionLetterModal({ report, finding, initialTargetDoc, onClo
           <div className="flex items-center gap-1 rounded border border-[#D4DBD6] bg-white p-0.5">
             <button
               type="button"
-              onClick={() => setLang("en")}
+              onClick={() => rebuildDraft(targetDoc, "en")}
               className={`rounded px-2 py-0.5 text-[11.5px] font-medium ${
                 lang === "en" ? "bg-[#123B32] text-white" : "text-[#53605B]"
               }`}
@@ -118,7 +120,7 @@ export function CorrectionLetterModal({ report, finding, initialTargetDoc, onClo
             </button>
             <button
               type="button"
-              onClick={() => setLang("id")}
+              onClick={() => rebuildDraft(targetDoc, "id")}
               className={`rounded px-2 py-0.5 text-[11.5px] font-medium ${
                 lang === "id" ? "bg-[#123B32] text-white" : "text-[#53605B]"
               }`}

@@ -46,7 +46,7 @@ const initialDocs = (): Record<DocumentType, DocProgress> => ({
   draft_pib: { status: "pending" },
 });
 
-export function UploadWorkspace({ autoLoadDemo = false }: { autoLoadDemo?: boolean }) {
+export function UploadWorkspace() {
   const router = useRouter();
   const [files, setFiles] = useState<Record<DocumentType, File | null>>(emptyFiles);
   const [slotErrors, setSlotErrors] = useState<Record<DocumentType, string | null>>(emptyErrors);
@@ -88,12 +88,6 @@ export function UploadWorkspace({ autoLoadDemo = false }: { autoLoadDemo?: boole
       setLoadingDemo(false);
     }
   };
-
-  useEffect(() => {
-    if (autoLoadDemo) {
-      void loadDemoShipment();
-    }
-  }, [autoLoadDemo]);
 
   const uploadedCount = DOCUMENT_TYPES.filter((t) => files[t] !== null).length;
   const readyToAnalyze = uploadedCount === 4 && !analyzing && !loadingDemo;

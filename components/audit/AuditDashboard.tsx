@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download, Plus, AlertTriangle, Cpu, ShieldCheck } from "lucide-react";
-import { DOCUMENT_SHORT, type AuditFinding, type AuditReport, type DocumentType } from "@/types/audit";
-import { getAudit } from "@/lib/store/audits";
+import { DOCUMENT_SHORT, type AuditFinding, type DocumentType } from "@/types/audit";
+import { useAudits, useIsClient } from "@/lib/store/audits";
 import { AuditStatusBadge } from "@/components/ui/SeverityBadge";
 import { ReconciliationMatrix, type SeverityFilter } from "@/components/reconciliation/ReconciliationMatrix";
 import { InspectionPanel } from "./InspectionPanel";
@@ -12,26 +12,17 @@ import { RiskExposureCard } from "./RiskExposureCard";
 import { CorrectionLetterModal } from "@/components/correction-letter/CorrectionLetterModal";
 
 export function AuditDashboard({ id }: { id: string }) {
-  const [report, setReport] = useState<AuditReport | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [selectedField, setSelectedField] = useState<string>("grossWeightKg");
+  const isClient = useIsClient();
+  const audits = useAudits();
+  const report = audits.find((a) => a.id === id) ?? null;
+  const [selectedField, setSelectedField] = useState<string | null>(null);
   const [filter, setFilter] = useState<SeverityFilter>("ALL");
   const [letterState, setLetterState] = useState<{
     finding: AuditFinding;
     targetDoc: DocumentType;
   } | null>(null);
 
-  useEffect(() => {
-    const found = getAudit(id);
-    setReport(found);
-    if (found) {
-      const firstCritical = found.findings.find((f) => f.severity === "CRITICAL");
-      setSelectedField(firstCritical?.field ?? found.findings[0]?.field ?? "blNumber");
-    }
-    setLoaded(true);
-  }, [id]);
-
-  if (!loaded) {
+  if (!isClient) {
     return (
       <div className="mx-auto max-w-7xl px-5 py-10 text-[13.5px] text-[#66736E] sm:px-8">
         Loading audit report…
@@ -61,8 +52,13 @@ export function AuditDashboard({ id }: { id: string }) {
     );
   }
 
+  const defaultField =
+    report.findings.find((f) => f.severity === "CRITICAL")?.field ??
+    report.findings[0]?.field ??
+    "blNumber";
+  const activeField = selectedField ?? defaultField;
   const selectedFinding =
-    report.findings.find((f) => f.field === selectedField) ?? report.findings[0];
+    report.findings.find((f) => f.field === activeField) ?? report.findings[0];
 
   const usedRulesFallback = report.documents.some((d) => d.method === "rules");
   const hasFallbackReason = report.documents.find((d) => d.fallbackReason)?.fallbackReason;

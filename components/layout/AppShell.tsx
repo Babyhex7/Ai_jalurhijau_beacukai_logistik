@@ -13,13 +13,14 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { EngineStatusInfo } from "@/lib/ai/providers/types";
-import { listAudits } from "@/lib/store/audits";
+import { useAudits } from "@/lib/store/audits";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [engine, setEngine] = useState<EngineStatusInfo | null>(null);
-  const [latestAuditId, setLatestAuditId] = useState<string | null>(null);
+  const audits = useAudits();
+  const latestAuditId = audits[0]?.id ?? null;
 
   useEffect(() => {
     fetch("/api/system")
@@ -29,11 +30,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       })
       .catch(() => {});
   }, []);
-
-  useEffect(() => {
-    const audits = listAudits();
-    setLatestAuditId(audits[0]?.id ?? null);
-  }, [pathname]);
 
   const navItems = [
     { href: "/", label: "Overview", icon: LayoutDashboard, active: pathname === "/" },
