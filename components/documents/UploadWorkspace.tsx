@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Sparkles, AlertCircle, FileCheck2, Info } from "lucide-react";
+import { ArrowRight, Sparkles, AlertCircle, FileCheck2 } from "lucide-react";
 import {
   DOCUMENT_TYPES,
   type AnalyzeEvent,
@@ -185,9 +185,19 @@ export function UploadWorkspace() {
       {/* Header toolbar */}
       <div className="flex flex-col gap-4 border-b border-[#DCE6E0] pb-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0 max-w-xl">
-          <p className="text-[12px] font-semibold text-[#12805A]">
-            {t("Ruang Kerja Audit Pra-Pengajuan", "Pre-Submission Audit Workspace")}
-          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="text-[12px] font-semibold text-[#12805A]">
+              {t("Ruang Kerja Audit Pra-Pengajuan", "Pre-Submission Audit Workspace")}
+            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6E0] bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-[#10211B] tabular-nums">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  uploadedCount === 4 ? "bg-[#10B981]" : "bg-[#C2D4CA]"
+                }`}
+              />
+              {uploadedCount}/4 {t("dokumen siap", "documents ready")}
+            </span>
+          </div>
           <h1 className="mt-1 text-[22px] font-bold tracking-tight text-[#13221D]">
             {t("Unggah empat dokumen pengiriman", "Upload four shipment documents")}
           </h1>
@@ -227,11 +237,11 @@ export function UploadWorkspace() {
       {/* 3 Sample Scenarios Selector */}
       {!analyzing && (
         <div className="rounded-xl border border-[#DCE6E0] bg-white p-3.5">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-[12px] font-semibold text-[#4C6158]">
-              {t("Pilih skenario contoh siap uji:", "Quick sample scenarios:")}
+          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+            <span className="shrink-0 text-[12px] font-semibold text-[#4C6158]">
+              {t("Skenario contoh:", "Sample scenarios:")}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
               {DEMO_SCENARIOS.map((sc) => {
                 const active = loadedScenario === sc.id;
                 return (
@@ -240,7 +250,7 @@ export function UploadWorkspace() {
                     type="button"
                     disabled={loadingDemo}
                     onClick={() => loadDemoScenario(sc.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
                       active
                         ? "border-[#0F3D2E] bg-[#EDF8F2] text-[#0F3D2E]"
                         : "border-[#DCE6E0] bg-[#F7FAF8] text-[#4C6158] hover:border-[#0F3D2E]/50 hover:bg-white"
@@ -314,30 +324,6 @@ export function UploadWorkspace() {
                 />
               );
             })}
-          </div>
-
-          {/* Clean readiness & privacy bar */}
-          <div className="flex flex-col gap-3 rounded-xl border border-[#DCE6E0] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2.5 text-[12.5px]">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  uploadedCount === 4 ? "bg-[#10B981]" : "bg-[#C2D4CA]"
-                }`}
-              />
-              <span className="font-semibold text-[#10211B]">
-                {uploadedCount}/4 {t("dokumen siap diaudit", "documents ready")}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 text-[12px] text-[#6D7F78]">
-              <Info className="h-3.5 w-3.5 shrink-0 text-[#12805A]" />
-              <span>
-                {t(
-                  "Dokumen diproses aman di memori dan tidak disimpan permanen di server.",
-                  "Files are processed securely in memory and not retained on the server.",
-                )}
-              </span>
-            </div>
           </div>
         </>
       )}
