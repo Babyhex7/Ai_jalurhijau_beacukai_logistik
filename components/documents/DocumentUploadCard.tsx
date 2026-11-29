@@ -4,12 +4,29 @@ import { useRef, useState } from "react";
 import { FileText, Upload, X, RefreshCw, AlertCircle, ExternalLink, CheckCircle2 } from "lucide-react";
 import { DOCUMENT_LABELS, type DocumentType } from "@/types/audit";
 import { formatBytes, validatePdfClient } from "@/lib/validation/upload";
+import { useT } from "@/lib/i18n";
 
-const SLOT_HINTS: Record<DocumentType, { issuer: string; fields: string }> = {
-  commercial_invoice: { issuer: "Issued by Supplier", fields: "B/L, Importer, HS Code, Weights, Packages, Value" },
-  packing_list: { issuer: "Issued by Supplier", fields: "B/L, Consignee, HS Code, Gross & Net Weight, Packages" },
-  bill_of_lading: { issuer: "Issued by Shipping Line", fields: "B/L Number, Consignee, Gross Weight, Packages" },
-  draft_pib: { issuer: "Prepared by PPJK (BC 2.0)", fields: "All 7 declaration fields checked before CEISA" },
+const SLOT_HINTS: Record<DocumentType, { issuerId: string; issuerEn: string; fields: string }> = {
+  commercial_invoice: {
+    issuerId: "Diterbitkan oleh Supplier",
+    issuerEn: "Issued by Supplier",
+    fields: "B/L, Importer, HS Code, Weights, Packages, Value",
+  },
+  packing_list: {
+    issuerId: "Diterbitkan oleh Supplier",
+    issuerEn: "Issued by Supplier",
+    fields: "B/L, Consignee, HS Code, Gross & Net Weight, Packages",
+  },
+  bill_of_lading: {
+    issuerId: "Diterbitkan oleh Pelayaran / Forwarder",
+    issuerEn: "Issued by Shipping Line",
+    fields: "B/L Number, Consignee, Gross Weight, Packages",
+  },
+  draft_pib: {
+    issuerId: "Disiapkan oleh PPJK (BC 2.0)",
+    issuerEn: "Prepared by PPJK (BC 2.0)",
+    fields: "All 7 declaration fields checked before CEISA",
+  },
 };
 
 interface Props {
@@ -33,6 +50,7 @@ export function DocumentUploadCard({
   onRemove,
   onError,
 }: Props) {
+  const { t } = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const hint = SLOT_HINTS[slot];
@@ -60,30 +78,30 @@ export function DocumentUploadCard({
         setDragging(false);
         handleFile(e.dataTransfer.files[0]);
       }}
-      className={`flex flex-col justify-between rounded-lg border bg-white p-4 transition-colors ${
+      className={`flex flex-col justify-between rounded-xl border bg-white p-4 transition-colors ${
         dragging
-          ? "border-[#17845B] bg-[#F3FAF7]"
+          ? "border-[#10B981] bg-[#EDF8F2]"
           : error
             ? "border-[#E3A0A0]"
             : file
-              ? "border-[#B9D8C9]"
-              : "border-[#E2E6E3] hover:border-[#C5CEC8]"
+              ? "border-[#A7D7C0]"
+              : "border-[#DCE6E0] hover:border-[#B9CEC2]"
       }`}
     >
       <div>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="text-[14px] font-semibold text-[#1E2925]">{DOCUMENT_LABELS[slot]}</h3>
-            <p className="mt-0.5 text-[12px] text-[#77827C]">{hint.issuer}</p>
+            <h3 className="text-[14px] font-semibold text-[#10211B]">{DOCUMENT_LABELS[slot]}</h3>
+            <p className="mt-0.5 text-[12px] text-[#6D7F78]">{t(hint.issuerId, hint.issuerEn)}</p>
           </div>
           {file ? (
-            <span className="inline-flex items-center gap-1 rounded bg-[#EDF7F2] px-2 py-0.5 text-[11px] font-medium text-[#146C4B]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#EDF8F2] px-2 py-0.5 text-[11px] font-semibold text-[#12805A]">
               <CheckCircle2 className="h-3 w-3" />
-              Ready
+              {t("Siap", "Ready")}
             </span>
           ) : (
-            <span className="rounded bg-[#EFF2EF] px-2 py-0.5 text-[11px] font-medium text-[#66736E]">
-              Required
+            <span className="rounded-md bg-[#F5F8F6] px-2 py-0.5 text-[11px] font-medium text-[#6D7F78]">
+              {t("Wajib", "Required")}
             </span>
           )}
         </div>
@@ -101,48 +119,48 @@ export function DocumentUploadCard({
         />
 
         {file ? (
-          <div className="mt-3.5 rounded-md border border-[#E2E6E3] bg-[#F7F8F5] p-3">
+          <div className="mt-3.5 rounded-lg border border-[#DCE6E0] bg-[#F5F8F6] p-3">
             <div className="flex items-start gap-2.5">
-              <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#123B32]" />
+              <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#0F3D2E]" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-mono text-[12.5px] font-medium text-[#1E2925]" title={file.name}>
+                <p className="truncate font-mono text-[12.5px] font-medium text-[#10211B]" title={file.name}>
                   {file.name}
                 </p>
-                <p className="mt-0.5 text-[11.5px] tabular-nums text-[#77827C]">
+                <p className="mt-0.5 text-[11.5px] tabular-nums text-[#6D7F78]">
                   PDF · {formatBytes(file.size)}
                 </p>
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E2E6E3] pt-2.5">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#DCE6E0] pt-2.5">
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => inputRef.current?.click()}
-                className="inline-flex items-center gap-1 rounded border border-[#D4DBD6] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#27332F] hover:bg-[#EFF2EF] disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-[#C2D4CA] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#10211B] hover:bg-[#EAF3EE] disabled:opacity-50"
               >
                 <RefreshCw className="h-3 w-3" />
-                Replace
+                {t("Ganti", "Replace")}
               </button>
               {demoUrl && (
                 <a
                   href={demoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded border border-[#D4DBD6] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#27332F] hover:bg-[#EFF2EF]"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#C2D4CA] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#10211B] hover:bg-[#EAF3EE]"
                 >
                   <ExternalLink className="h-3 w-3" />
-                  View PDF
+                  {t("Lihat PDF", "View PDF")}
                 </a>
               )}
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => onRemove(slot)}
-                className="ml-auto inline-flex items-center gap-1 rounded px-2 py-1 text-[11.5px] font-medium text-[#77827C] hover:bg-[#FCEEEE] hover:text-[#B42D2D] disabled:opacity-50"
+                className="ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-medium text-[#6D7F78] hover:bg-[#FCEEEE] hover:text-[#B42D2D] disabled:opacity-50"
               >
                 <X className="h-3.5 w-3.5" />
-                Remove
+                {t("Hapus", "Remove")}
               </button>
             </div>
           </div>
@@ -151,25 +169,28 @@ export function DocumentUploadCard({
             type="button"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="mt-3.5 flex w-full flex-col items-center justify-center rounded-md border border-dashed border-[#C7D0CA] bg-[#F7F8F5]/70 px-3 py-5 text-center transition-colors hover:border-[#17845B] hover:bg-[#F3FAF7] disabled:opacity-50"
+            className="mt-3.5 flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-[#BFD1C7] bg-[#F5F8F6]/70 px-3 py-5 text-center transition-colors hover:border-[#10B981] hover:bg-[#EDF8F2] disabled:opacity-50"
           >
-            <Upload className="h-4.5 w-4.5 text-[#53605B]" />
-            <span className="mt-2 text-[12.5px] font-medium text-[#1E2925]">
-              Drop PDF here or <span className="text-[#17845B] underline">browse</span>
+            <Upload className="h-4.5 w-4.5 text-[#4C6158]" />
+            <span className="mt-2 text-[12.5px] font-medium text-[#10211B]">
+              {t("Tarik PDF ke sini atau", "Drop PDF here or")}{" "}
+              <span className="font-semibold text-[#12805A] underline">{t("pilih file", "browse")}</span>
             </span>
-            <span className="mt-0.5 text-[11px] text-[#77827C]">PDF up to 10 MB</span>
+            <span className="mt-0.5 text-[11px] text-[#6D7F78]">
+              {t("Format PDF hingga 10 MB", "PDF up to 10 MB")}
+            </span>
           </button>
         )}
 
         {error && (
-          <div className="mt-2.5 flex items-start gap-1.5 rounded bg-[#FCEEEE] px-2.5 py-1.5 text-[12px] text-[#B42D2D]">
+          <div className="mt-2.5 flex items-start gap-1.5 rounded-md bg-[#FCEEEE] px-2.5 py-1.5 text-[12px] text-[#B42D2D]">
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
       </div>
 
-      <p className="mt-3 border-t border-[#EFF2EF] pt-2.5 text-[11px] text-[#77827C]">{hint.fields}</p>
+      <p className="mt-3 border-t border-[#EEF3F0] pt-2.5 text-[11px] text-[#6D7F78]">{hint.fields}</p>
     </div>
   );
 }

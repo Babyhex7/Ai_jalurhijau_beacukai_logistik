@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0E322A] text-white">
+    <div className="flex h-full flex-col justify-between bg-[#0F3D2E] text-white">
       <div>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
           <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>

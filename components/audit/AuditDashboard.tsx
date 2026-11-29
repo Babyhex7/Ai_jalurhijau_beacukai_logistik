@@ -13,7 +13,7 @@ import { RiskExposureCard } from "./RiskExposureCard";
 import { CorrectionLetterModal } from "@/components/correction-letter/CorrectionLetterModal";
 
 export function AuditDashboard({ id }: { id: string }) {
-  const { t } = useT();
+  const { lang, t } = useT();
   const isClient = useIsClient();
   const audits = useAudits();
   const report = audits.find((a) => a.id === id) ?? null;
@@ -26,8 +26,8 @@ export function AuditDashboard({ id }: { id: string }) {
 
   if (!isClient) {
     return (
-      <div className="mx-auto max-w-7xl px-5 py-10 text-[13.5px] text-[#66736E] sm:px-8">
-        Loading audit report…
+      <div className="mx-auto max-w-7xl px-5 py-10 text-[13.5px] text-[#6D7F78] sm:px-8">
+        {t("Memuat laporan audit…", "Loading audit report…")}
       </div>
     );
   }
@@ -35,19 +35,23 @@ export function AuditDashboard({ id }: { id: string }) {
   if (!report) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8">
-        <div className="rounded-lg border border-[#E2E6E3] bg-white p-8">
+        <div className="rounded-xl border border-[#DCE6E0] bg-white p-8">
           <AlertTriangle className="mx-auto h-7 w-7 text-[#C68618]" />
-          <h1 className="mt-3 text-[18px] font-semibold text-[#1E2925]">Audit report not found</h1>
-          <p className="mt-1.5 text-[13.5px] text-[#53605B]">
-            Reports are stored locally in your browser session to avoid retaining uploaded customs documents on the
-            server.
+          <h1 className="mt-3 text-[18px] font-semibold text-[#10211B]">
+            {t("Laporan audit tidak ditemukan", "Audit report not found")}
+          </h1>
+          <p className="mt-1.5 text-[13.5px] text-[#4C6158]">
+            {t(
+              "Laporan disimpan lokal di sesi browser Anda agar dokumen kepabeanan tidak tersimpan di server.",
+              "Reports are stored locally in your browser session to avoid retaining uploaded customs documents on the server.",
+            )}
           </p>
           <Link
-            href="/workspace"
-            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#123B32] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#0D2C25]"
+            href="/workspace?demo=1"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#0A2B20]"
           >
             <Plus className="h-4 w-4" />
-            Start New Audit
+            {t("Mulai Audit Baru", "Start New Audit")}
           </Link>
         </div>
       </div>
@@ -78,10 +82,10 @@ export function AuditDashboard({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8">
       {/* Breadcrumb & Header */}
-      <div className="flex flex-col gap-4 border-b border-[#E2E6E3] pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#DCE6E0] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2 text-[12px] text-[#6D7F78]">
-            <Link href="/overview" className="inline-flex items-center gap-1 hover:text-[#0E322A]">
+            <Link href="/overview" className="inline-flex items-center gap-1 hover:text-[#0F3D2E]">
               <ArrowLeft className="h-3.5 w-3.5" />
               {t("Ringkasan", "Overview")}
             </Link>
@@ -90,15 +94,20 @@ export function AuditDashboard({ id }: { id: string }) {
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h1 className="text-[22px] font-semibold tracking-tight text-[#1E2925]">
-              Shipment Audit {report.shipmentRef ? `· B/L ${report.shipmentRef}` : ""}
+            <h1 className="text-[22px] font-bold tracking-tight text-[#10211B]">
+              {t("Audit Pengiriman", "Shipment Audit")} {report.shipmentRef ? `· B/L ${report.shipmentRef}` : ""}
             </h1>
             <AuditStatusBadge status={report.status} />
           </div>
 
-          <p className="mt-1 text-[12.5px] text-[#66736E]">
-            Audited {new Date(report.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })} ·
-            Processed in {(report.durationMs / 1000).toFixed(2)}s · Weight tolerance ±{report.thresholds.weightTolerancePct}%
+          <p className="mt-1 text-[12.5px] text-[#6D7F78]">
+            {t("Diaudit", "Audited")}{" "}
+            {new Date(report.createdAt).toLocaleString(lang === "id" ? "id-ID" : "en-GB", {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })}{" "}
+            · {t("Selesai dalam", "Processed in")} {(report.durationMs / 1000).toFixed(2)}s ·{" "}
+            {t("Toleransi berat", "Weight tolerance")} ±{report.thresholds.weightTolerancePct}%
           </p>
         </div>
 
@@ -106,77 +115,94 @@ export function AuditDashboard({ id }: { id: string }) {
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#D4DBD6] bg-white px-3 py-2 text-[12.5px] font-medium text-[#27332F] hover:bg-[#EFF2EF]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D4CA] bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#10211B] hover:bg-[#F5FAF7]"
           >
             <Download className="h-3.5 w-3.5" />
-            Export JSON
+            {t("Unduh JSON", "Export JSON")}
           </button>
           <Link
             href="/workspace"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#123B32] px-3.5 py-2 text-[12.5px] font-medium text-white hover:bg-[#0D2C25]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D2E] px-3.5 py-2 text-[12.5px] font-semibold text-white hover:bg-[#0A2B20]"
           >
             <Plus className="h-3.5 w-3.5" />
-            New Audit
+            {t("Audit Baru", "New Audit")}
           </Link>
         </div>
       </div>
 
-      {/* Extraction provenance banner (transparent about AI vs deterministic parser) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E2E6E3] bg-white px-4 py-2.5 text-[12px]">
-        <div className="flex flex-wrap items-center gap-2 text-[#53605B]">
-          <Cpu className="h-3.5 w-3.5 text-[#123B32]" />
-          <span className="font-medium text-[#1E2925]">Extraction provenance:</span>
+      {/* Extraction provenance banner */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE6E0] bg-white px-4 py-2.5 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2 text-[#4C6158]">
+          <Cpu className="h-3.5 w-3.5 text-[#0F3D2E]" />
+          <span className="font-semibold text-[#10211B]">
+            {t("Sumber ekstraksi:", "Extraction provenance:")}
+          </span>
           {report.documents.map((d) => (
             <span
               key={d.documentType}
-              className="rounded bg-[#F7F8F5] px-2 py-0.5 font-mono text-[11px] text-[#27332F] ring-1 ring-[#E2E6E3]"
+              className="rounded-md bg-[#F5FAF7] px-2 py-0.5 font-mono text-[11px] text-[#10211B] ring-1 ring-[#DCE6E0]"
             >
               {DOCUMENT_SHORT[d.documentType]}:{" "}
-              {d.method === "rules" ? "Deterministic Parser" : d.model ?? d.method}
+              {d.method === "rules" ? t("Parser Deterministik", "Deterministic Parser") : d.model ?? d.method}
             </span>
           ))}
         </div>
         {usedRulesFallback && (
           <span className="text-[11.5px] text-[#8E560C]">
-            {hasFallbackReason ?? "Demo mode: extracted with deterministic PDF text parser (no AI key configured)."}
+            {hasFallbackReason ??
+              t(
+                "Mode demo: diekstrak dengan parser teks PDF deterministik (bukan AI).",
+                "Demo mode: extracted with deterministic PDF text parser (no AI key configured).",
+              )}
           </span>
         )}
       </div>
 
       {/* KPI Summary Row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-[#E2E6E3] bg-white px-4 py-3.5">
-          <div className="text-[11.5px] font-medium text-[#66736E]">Fields Audited</div>
-          <div className="mt-1 font-mono text-[24px] font-semibold tabular-nums text-[#1E2925]">
+        <div className="rounded-xl border border-[#DCE6E0] bg-white px-4 py-3.5">
+          <div className="text-[12px] font-medium text-[#52665E]">
+            {t("Bidang Diaudit", "Fields Audited")}
+          </div>
+          <div className="mt-1 font-mono text-[24px] font-bold tabular-nums text-[#10211B]">
             {report.summary.fieldsChecked}
           </div>
-          <div className="text-[11px] text-[#77827C]">Across 4 documents</div>
+          <div className="text-[11px] text-[#6D7F78]">{t("Lintas 4 dokumen", "Across 4 documents")}</div>
         </div>
 
-        <div className="rounded-lg border border-[#E2E6E3] bg-white px-4 py-3.5">
-          <div className="text-[11.5px] font-medium text-[#66736E]">Match</div>
-          <div className="mt-1 font-mono text-[24px] font-semibold tabular-nums text-[#16865B]">
+        <div className="rounded-xl border border-[#DCE6E0] bg-white px-4 py-3.5">
+          <div className="text-[12px] font-medium text-[#52665E]">{t("Cocok (Match)", "Match")}</div>
+          <div className="mt-1 font-mono text-[24px] font-bold tabular-nums text-[#12805A]">
             {report.summary.match}
           </div>
-          <div className="text-[11px] text-[#77827C]">Consistent across sources</div>
+          <div className="text-[11px] text-[#6D7F78]">
+            {t("Konsisten di semua sumber", "Consistent across sources")}
+          </div>
         </div>
 
-        <div className="rounded-lg border border-[#E2E6E3] bg-white px-4 py-3.5">
-          <div className="text-[11.5px] font-medium text-[#66736E]">Minor / Review</div>
-          <div className="mt-1 font-mono text-[24px] font-semibold tabular-nums text-[#C68618]">
+        <div className="rounded-xl border border-[#DCE6E0] bg-white px-4 py-3.5">
+          <div className="text-[12px] font-medium text-[#52665E]">
+            {t("Minor / Tinjau", "Minor / Review")}
+          </div>
+          <div className="mt-1 font-mono text-[24px] font-bold tabular-nums text-[#C68618]">
             {report.summary.minor + report.summary.missing + report.summary.needsReview}
           </div>
-          <div className="text-[11px] text-[#77827C]">
-            {report.summary.minor} formatting · {report.summary.missing + report.summary.needsReview} review
+          <div className="text-[11px] text-[#6D7F78]">
+            {report.summary.minor} {t("format", "formatting")} ·{" "}
+            {report.summary.missing + report.summary.needsReview} {t("tinjau", "review")}
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#F0C7C7] bg-[#FCEEEE]/45 px-4 py-3.5">
-          <div className="text-[11.5px] font-medium text-[#A82727]">Critical Discrepancies</div>
-          <div className="mt-1 font-mono text-[24px] font-semibold tabular-nums text-[#B42D2D]">
+        <div className="rounded-xl border border-[#F0C7C7] bg-[#FCEEEE]/50 px-4 py-3.5">
+          <div className="text-[12px] font-semibold text-[#A82727]">
+            {t("Temuan Kritis", "Critical Discrepancies")}
+          </div>
+          <div className="mt-1 font-mono text-[24px] font-bold tabular-nums text-[#B42D2D]">
             {report.summary.critical}
           </div>
-          <div className="text-[11px] text-[#A82727]/80">Require correction pre-PIB</div>
+          <div className="text-[11px] text-[#A82727]/85">
+            {t("Perlu perbaikan pra-PIB", "Require correction pre-PIB")}
+          </div>
         </div>
       </div>
 
@@ -206,12 +232,14 @@ export function AuditDashboard({ id }: { id: string }) {
       </div>
 
       {/* Responsible AI footer disclaimer */}
-      <div className="flex items-start gap-2.5 rounded-md border border-[#E2E6E3] bg-white px-4 py-3 text-[12px] text-[#66736E]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#123B32]" />
+      <div className="flex items-start gap-2.5 rounded-lg border border-[#DCE6E0] bg-white px-4 py-3 text-[12px] text-[#6D7F78]">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F3D2E]" />
         <p>
-          <strong>Decision-Support Notice:</strong> JalurHijau assists pre-submission document verification. AI
-          extraction may contain errors and low-confidence values require human review. JalurHijau does not replace
-          CEISA, does not classify HS codes, and does not determine customs clearance channels.
+          <strong>{t("Catatan Decision-Support:", "Decision-Support Notice:")}</strong>{" "}
+          {t(
+            "JalurHijau membantu verifikasi dokumen pra-pengajuan. Ekstraksi AI tetap dapat memiliki kesalahan dan nilai berkeyakinan rendah memerlukan verifikasi manusia. JalurHijau tidak menggantikan CEISA, tidak mengklasifikasikan HS Code, dan tidak menentukan jalur kepabeanan.",
+            "JalurHijau assists pre-submission document verification. AI extraction may contain errors and low-confidence values require human review. JalurHijau does not replace CEISA, does not classify HS codes, and does not determine customs clearance channels.",
+          )}
         </p>
       </div>
 

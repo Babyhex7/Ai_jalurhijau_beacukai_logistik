@@ -11,6 +11,7 @@ import {
 } from "@/types/audit";
 import { FIELD_RULES } from "@/lib/audit-engine/config";
 import { getDocumentPreviewUrl } from "@/lib/store/audits";
+import { useT } from "@/lib/i18n";
 import { SeverityBadge } from "@/components/ui/SeverityBadge";
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
+  const { t } = useT();
   const [previewDoc, setPreviewDoc] = useState<DocumentType | null>(null);
   const rule = FIELD_RULES[finding.field];
 
@@ -33,34 +35,32 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
   const activePage = previewDoc ? finding.cells[previewDoc].page ?? 1 : 1;
 
   return (
-    <aside className="rounded-lg border border-[#E2E6E3] bg-white">
-      <div className="border-b border-[#E2E6E3] px-4 py-3.5">
+    <aside className="rounded-xl border border-[#DCE6E0] bg-white">
+      <div className="border-b border-[#DCE6E0] px-4 py-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[14.5px] font-semibold text-[#1E2925]">{finding.label}</h3>
+          <h3 className="text-[14.5px] font-semibold text-[#10211B]">{finding.label}</h3>
           <SeverityBadge status={finding.severity} />
         </div>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#53605B]">{finding.explanation}</p>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4C6158]">{finding.explanation}</p>
       </div>
 
       <div className="space-y-4 p-4">
-        {/* Reference & why it matters */}
-        <div className="rounded-md border border-[#E2E6E3] bg-[#F7F8F5] p-3 text-[12px]">
+        <div className="rounded-lg border border-[#DCE6E0] bg-[#F5F8F6] p-3 text-[12px]">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-medium text-[#53605B]">Comparison reference</span>
-            <span className="font-mono font-semibold text-[#1E2925]">
-              {finding.referenceDisplay ?? "Unavailable"}
+            <span className="font-medium text-[#4C6158]">{t("Nilai rujukan", "Comparison reference")}</span>
+            <span className="font-mono font-semibold text-[#10211B]">
+              {finding.referenceDisplay ?? t("Tidak tersedia", "Unavailable")}
             </span>
           </div>
-          <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#66736E]">{rule.why}</p>
+          <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#6D7F78]">{rule.why}</p>
         </div>
 
-        {/* Recommendation + Correction Letter CTA */}
         {finding.recommendation && (
-          <div className="rounded-md border border-[#D7E6DF] bg-[#F3FAF7] p-3">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#146C4B]">
-              Recommended Action
+          <div className="rounded-lg border border-[#C6E4D5] bg-[#EDF8F2] p-3.5">
+            <div className="text-[11.5px] font-semibold text-[#0F3D2E]">
+              {t("Tindakan yang Disarankan", "Recommended Action")}
             </div>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-[#1E2925]">{finding.recommendation}</p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-[#10211B]">{finding.recommendation}</p>
             {finding.deviatingDocuments.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {finding.deviatingDocuments.map((dt) => (
@@ -68,10 +68,10 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
                     key={dt}
                     type="button"
                     onClick={() => onOpenLetter(finding, dt)}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#123B32] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#0D2C25]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D2E] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0A2B20]"
                   >
-                    <Mail className="h-3.5 w-3.5" />
-                    Generate Correction Letter ({DOCUMENT_LABELS[dt]})
+                    <Mail className="h-3.5 w-3.5 text-[#34D399]" />
+                    {t("Buat Surat Koreksi", "Generate Correction Letter")} ({DOCUMENT_LABELS[dt]})
                   </button>
                 ))}
               </div>
@@ -79,12 +79,11 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
           </div>
         )}
 
-        {/* Source document evidence */}
         <div>
-          <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#53605B]">
-            Source Evidence by Document
+          <div className="text-[12px] font-semibold text-[#4C6158]">
+            {t("Bukti Sumber per Dokumen", "Source Evidence by Document")}
           </div>
-          <div className="mt-2 divide-y divide-[#EFF2EF] rounded-md border border-[#E2E6E3]">
+          <div className="mt-2 divide-y divide-[#EEF3F0] rounded-lg border border-[#DCE6E0]">
             {DOCUMENT_TYPES.map((dt) => {
               const cell = finding.cells[dt];
               const docRec = report.documents.find((d) => d.documentType === dt);
@@ -94,8 +93,8 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
               return (
                 <div key={dt} className="p-3 text-[12px]">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 font-medium text-[#1E2925]">
-                      <FileText className="h-3.5 w-3.5 text-[#77827C]" />
+                    <div className="flex items-center gap-1.5 font-medium text-[#10211B]">
+                      <FileText className="h-3.5 w-3.5 text-[#6D7F78]" />
                       <span>{DOCUMENT_LABELS[dt]}</span>
                     </div>
                     <SeverityBadge status={cell.status} />
@@ -103,53 +102,53 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
 
                   <div className="mt-1.5 grid grid-cols-1 gap-x-3 gap-y-1 text-[11.5px] sm:grid-cols-2">
                     <div className="min-w-0 break-words">
-                      <span className="text-[#77827C]">Raw: </span>
-                      <span className="font-mono text-[#1E2925]">{cell.rawValue ?? "—"}</span>
+                      <span className="text-[#6D7F78]">{t("Mentah", "Raw")}: </span>
+                      <span className="font-mono text-[#10211B]">{cell.rawValue ?? "—"}</span>
                     </div>
                     <div className="min-w-0 break-words">
-                      <span className="text-[#77827C]">Normalized: </span>
-                      <span className="font-mono text-[#1E2925]">
+                      <span className="text-[#6D7F78]">{t("Normalisasi", "Normalized")}: </span>
+                      <span className="font-mono text-[#10211B]">
                         {cell.normalized !== null ? String(cell.normalized) : "—"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#77827C]">Page: </span>
-                      <span className="tabular-nums text-[#1E2925]">{cell.page ?? "—"}</span>
+                      <span className="text-[#6D7F78]">{t("Halaman", "Page")}: </span>
+                      <span className="tabular-nums text-[#10211B]">{cell.page ?? "—"}</span>
                     </div>
                     <div>
-                      <span className="text-[#77827C]">Confidence: </span>
-                      <span className="tabular-nums text-[#1E2925]">
+                      <span className="text-[#6D7F78]">{t("Keyakinan", "Confidence")}: </span>
+                      <span className="tabular-nums text-[#10211B]">
                         {cell.confidence !== null
                           ? `${Math.round(cell.confidence * 100)}%`
                           : docRec?.method === "rules"
-                            ? "Deterministic parser"
+                            ? t("Parser deterministik", "Deterministic parser")
                             : "—"}
                       </span>
                     </div>
                   </div>
 
-                  {cell.note && (
-                    <p className="mt-1.5 text-[11.5px] text-[#66736E]">{cell.note}</p>
-                  )}
+                  {cell.note && <p className="mt-1.5 text-[11.5px] text-[#52665E]">{cell.note}</p>}
 
                   {url && (
                     <div className="mt-2 flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => setPreviewDoc(isOpen ? null : dt)}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#17845B] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#12805A] hover:underline"
                       >
                         {isOpen ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                        {isOpen ? "Hide PDF preview" : `Preview PDF (p.${cell.page ?? 1})`}
+                        {isOpen
+                          ? t("Tutup pratinjau PDF", "Hide PDF preview")
+                          : `${t("Pratinjau PDF", "Preview PDF")} (p.${cell.page ?? 1})`}
                       </button>
                       <a
                         href={`${url}#page=${cell.page ?? 1}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11.5px] text-[#53605B] hover:text-[#1E2925] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11.5px] text-[#52665E] hover:text-[#10211B] hover:underline"
                       >
                         <ExternalLink className="h-3 w-3" />
-                        Open file
+                        {t("Buka file", "Open file")}
                       </a>
                     </div>
                   )}
@@ -159,19 +158,18 @@ export function InspectionPanel({ report, finding, onOpenLetter }: Props) {
           </div>
         </div>
 
-        {/* Embedded PDF preview */}
         {previewDoc && activePreviewUrl && (
-          <div className="overflow-hidden rounded-md border border-[#E2E6E3]">
-            <div className="flex items-center justify-between bg-[#F7F8F5] px-3 py-2 text-[11.5px] font-medium text-[#27332F]">
+          <div className="overflow-hidden rounded-lg border border-[#DCE6E0]">
+            <div className="flex items-center justify-between bg-[#F5F8F6] px-3 py-2 text-[11.5px] font-medium text-[#10211B]">
               <span>
-                {DOCUMENT_LABELS[previewDoc]} — Page {activePage}
+                {DOCUMENT_LABELS[previewDoc]} — {t("Halaman", "Page")} {activePage}
               </span>
               <button
                 type="button"
                 onClick={() => setPreviewDoc(null)}
-                className="text-[#66736E] hover:text-[#1E2925]"
+                className="text-[#52665E] hover:text-[#10211B]"
               >
-                Close
+                {t("Tutup", "Close")}
               </button>
             </div>
             <iframe
