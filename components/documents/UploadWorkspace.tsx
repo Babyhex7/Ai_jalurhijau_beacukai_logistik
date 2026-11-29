@@ -7,10 +7,8 @@ import {
   DOCUMENT_TYPES,
   type AnalyzeEvent,
   type DocumentType,
-  type ProviderId,
   type StageId,
 } from "@/types/audit";
-import type { EngineStatusInfo } from "@/lib/ai/providers/types";
 import { DEMO_SHIPMENT_DOCS } from "@/lib/demo/manifest";
 import { registerSessionPdfs, saveAudit } from "@/lib/store/audits";
 import { useT } from "@/lib/i18n";
@@ -58,17 +56,8 @@ export function UploadWorkspace() {
   const [loadingDemo, setLoadingDemo] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [globalError, setGlobalError] = useState<string | null>(null);
-  const [engineChoice, setEngineChoice] = useState<ProviderId | "auto">("auto");
-  const [engineInfo, setEngineInfo] = useState<EngineStatusInfo | null>(null);
   const [stages, setStages] = useState<Record<StageId, StageProgress>>(initialStages);
   const [docProgress, setDocProgress] = useState<Record<DocumentType, DocProgress>>(initialDocs);
-
-  useEffect(() => {
-    fetch("/api/system")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: EngineStatusInfo | null) => d && setEngineInfo(d))
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     if (!wantsDemo) return;
@@ -128,7 +117,7 @@ export function UploadWorkspace() {
     setDocProgress(initialDocs());
 
     const formData = new FormData();
-    formData.set("engine", engineChoice);
+    formData.set("engine", "auto");
     for (const slot of DOCUMENT_TYPES) {
       if (files[slot]) formData.set(slot, files[slot]!);
     }
@@ -237,11 +226,14 @@ export function UploadWorkspace() {
       )}
 
       {isDemoLoaded && !analyzing && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#BCE0CF] bg-[#EDF7F2] px-4 py-2.5 text-[12.5px] text-[#146C4B]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#C6E4D5] bg-[#EDF8F2] px-4 py-2.5 text-[12.5px] text-[#0F3D2E]">
           <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 shrink-0" />
+            <FileCheck2 className="h-4 w-4 shrink-0 text-[#12805A]" />
             <span>
-              <strong>Synthetic demo shipment loaded</strong> (B/L <code className="font-mono">MAEU123456789</code> · PT Maju Jaya Indonesia). These are real PDF files processed through the full extraction & deterministic audit pipeline.
+              {t(
+                "Contoh pengiriman termuat (B/L MAEU123456789 · PT Maju Jaya Indonesia). Klik Analisis Dokumen untuk memulai pemeriksaan.",
+                "Sample shipment loaded (B/L MAEU123456789 · PT Maju Jaya Indonesia). Click Analyze Documents to start the audit.",
+              )}
             </span>
           </div>
         </div>
@@ -278,37 +270,27 @@ export function UploadWorkspace() {
             })}
           </div>
 
-          {/* Engine bar & footer action */}
-          <div className="flex flex-col gap-4 rounded-lg border border-[#E2E6E3] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3 text-[12.5px]">
-              <label htmlFor="engine-select" className="font-medium text-[#27332F]">
-                Extraction Engine:
-              </label>
-              <select
-                id="engine-select"
-                value={engineChoice}
-                onChange={(e) => setEngineChoice(e.target.value as ProviderId | "auto")}
-                className="max-w-full rounded-md border border-[#D4DBD6] bg-[#F7F8F5] px-2.5 py-1.5 text-[12.5px] font-medium text-[#1E2925]"
-              >
-                <option value="auto">
-                  Auto ({engineInfo ? engineInfo.activeLabel : "detecting…"})
-                </option>
-                <option value="gemini" disabled={engineInfo ? !engineInfo.providers.gemini.configured : false}>
-                  Cloud AI — Gemini {engineInfo && !engineInfo.providers.gemini.configured ? "(API key not set)" : ""}
-                </option>
-                <option value="netra" disabled={engineInfo ? !engineInfo.providers.netra.configured : false}>
-                  Private Runtime — Netra {engineInfo && !engineInfo.providers.netra.configured ? "(Integration pending)" : ""}
-                </option>
-                <option value="rules">Deterministic PDF Parser (Offline / Demo Mode)</option>
-              </select>
-              <span className="text-[12px] text-[#77827C]">
-                {uploadedCount}/4 documents ready
+          {/* Clean readiness & privacy bar */}
+          <div className="flex flex-col gap-3 rounded-xl border border-[#DCE6E0] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5 text-[12.5px]">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  uploadedCount === 4 ? "bg-[#10B981]" : "bg-[#C2D4CA]"
+                }`}
+              />
+              <span className="font-semibold text-[#10211B]">
+                {uploadedCount}/4 {t("dokumen siap diaudit", "documents ready")}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11.5px] text-[#66736E]">
-              <Info className="h-3.5 w-3.5 shrink-0 text-[#77827C]" />
-              <span>Files are processed in memory and not retained on the server.</span>
+            <div className="flex items-center gap-2 text-[12px] text-[#6D7F78]">
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#12805A]" />
+              <span>
+                {t(
+                  "Dokumen diproses aman di memori dan tidak disimpan permanen di server.",
+                  "Files are processed securely in memory and not retained on the server.",
+                )}
+              </span>
             </div>
           </div>
         </>

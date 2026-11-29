@@ -92,7 +92,9 @@ export function ProcessingPanel({ stages, docs }: Props) {
                     {dp.status === "done" && (
                       <>
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#12805A]" />
-                        <span className="truncate font-mono text-[11.5px]">{dp.detail}</span>
+                        <span className="text-[12px] font-medium text-[#12805A]">
+                          {t("Selesai", "Completed")}
+                        </span>
                       </>
                     )}
                     {dp.status === "failed" && (

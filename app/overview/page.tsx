@@ -57,12 +57,12 @@ export default function OverviewPage() {
         <div className="flex items-center justify-between border-b border-[#DCE6E0] px-4 py-3.5">
           <div>
             <h2 className="text-[14.5px] font-semibold text-[#13221D]">
-              {t("Riwayat Audit (Browser Ini)", "Recent Audits (This Browser)")}
+              {t("Riwayat Audit Terbaru", "Recent Audits")}
             </h2>
             <p className="text-[12px] text-[#6D7F78]">
               {t(
-                "Tersimpan lokal di browser. File PDF tidak pernah disimpan permanen di server.",
-                "Stored locally in browser storage. Uploaded PDFs are never persisted on the server.",
+                "Tersimpan di perangkat ini. Dokumen PDF diproses di memori dan tidak disimpan di server.",
+                "Saved on this device. PDFs are processed in memory and never retained on the server.",
               )}
             </p>
           </div>

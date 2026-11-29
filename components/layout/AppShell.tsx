@@ -120,12 +120,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/status"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[11.5px] text-white/60 transition-colors hover:bg-white/8 hover:text-white"
+          className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[11.5px] text-white/65 transition-colors hover:bg-white/8 hover:text-white"
         >
           <span className="inline-flex items-center gap-2 truncate">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" />
             <span className="truncate">
-              {engine ? engine.activeLabel : t("Siap", "Ready")}
+              {engine ? t("Sistem Aktif", "System Online") : t("Memeriksa…", "Checking…")}
             </span>
           </span>
         </Link>

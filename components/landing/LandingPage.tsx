@@ -109,13 +109,10 @@ export function LandingPage() {
               {t("Produk", "Product")}
             </a>
             <a href="#method" className="transition-colors hover:text-[#0F3D2E]">
-              {t("Cara Kerja", "Methodology")}
+              {t("Cara Kerja", "How It Works")}
             </a>
             <Link href="/overview" className="transition-colors hover:text-[#0F3D2E]">
               {t("Dashboard", "Dashboard")}
-            </Link>
-            <Link href="/status" className="transition-colors hover:text-[#0F3D2E]">
-              {t("Status Mesin", "Engine")}
             </Link>
           </nav>
 
@@ -153,7 +150,7 @@ export function LandingPage() {
               href="/workspace?demo=1"
               className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D2E] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#0A2B20]"
             >
-              {t("Coba Demo 4 PDF Instan", "Run 4-PDF Instant Demo")}
+              {t("Coba Contoh Pengiriman", "Try Sample Shipment")}
               <ArrowRight className="h-4 w-4 text-[#34D399]" />
             </Link>
             <Link
@@ -176,7 +173,7 @@ export function LandingPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#DCE6E0]" />
               </div>
               <span className="font-mono text-[12px] text-[#52665E]">
-                audit / B/L MAEU123456789 · PT Maju Jaya Indonesia
+                B/L MAEU123456789 · PT Maju Jaya Indonesia
               </span>
             </div>
 
@@ -345,12 +342,12 @@ export function LandingPage() {
 
             <div>
               <h3 className="text-[15.5px] font-semibold text-[#0F241D]">
-                {t("Siap Private Inference (Netra Runtime)", "Private inference ready (Netra Runtime)")}
+                {t("Privasi dokumen tingkat korporasi", "Enterprise document privacy")}
               </h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-[#4C6158]">
                 {t(
-                  "Abstraksi provider mendukung Gemini API hari ini dan endpoint OpenAI-compatible Netra Runtime agar dokumen komersial sensitif tetap privat.",
-                  "Provider abstraction supports Gemini API today and OpenAI-compatible Netra Runtime endpoints so confidential trade records stay private.",
+                  "Dokumen diproses di memori tanpa penyimpanan permanen dan siap berjalan di infrastruktur AI privat (Netra Runtime) untuk menjaga kerahasiaan data harga & supplier.",
+                  "Documents are processed in memory with zero retention and ready for private AI infrastructure (Netra Runtime) to protect commercial pricing and supplier data.",
                 )}
               </p>
             </div>
@@ -361,7 +358,7 @@ export function LandingPage() {
             <div className="grid divide-y divide-[#E6EDE9] md:grid-cols-2 md:divide-x md:divide-y-0">
               <div className="p-6">
                 <div className="text-[13px] font-semibold text-[#0F3D2E]">
-                  {t("Tugas Lapisan AI (Ekstraksi)", "AI Layer Responsibility (Extraction)")}
+                  {t("Pemahaman Dokumen Otomatis (AI)", "Automated Document Reading (AI)")}
                 </div>
                 <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#4C6158]">
                   <li className="flex items-start gap-2.5">
@@ -370,23 +367,23 @@ export function LandingPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>{t("Menghasilkan JSON tervalidasi Zod lengkap dengan halaman & confidence", "Outputs Zod-validated JSON with source page and confidence")}</span>
+                    <span>{t("Mengekstrak 7 bidang kunci lengkap dengan halaman sumber & tingkat keyakinan", "Extracts 7 critical fields with source page citations and confidence")}</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>{t("Menandai field tidak jelas sebagai Needs Manual Review — tidak pernah mengarang", "Flags uncertain values as Needs Manual Review — never invents data")}</span>
+                    <span>{t("Menandai bagian yang kurang jelas untuk tinjauan manual — tidak pernah mengarang", "Flags unclear values for manual review — never invents missing data")}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="p-6">
                 <div className="text-[13px] font-semibold text-[#0F3D2E]">
-                  {t("Tugas Mesin Deterministik (Audit)", "Deterministic Engine Responsibility (Audit)")}
+                  {t("Audit Aturan Kepabeanan (Deterministik)", "Rule-Based Compliance Audit (Deterministic)")}
                 </div>
                 <ul className="mt-4 space-y-2.5 text-[13.5px] text-[#4C6158]">
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>{t("Menghitung persentase selisih berat (±0,5%), jumlah kemasan, dan digit HS Code", "Computes exact weight variance (±0.5%), package counts, and HS digits")}</span>
+                    <span>{t("Menghitung presisi selisih berat (±0,5%), jumlah kemasan, dan digit HS Code", "Computes exact weight variance (±0.5%), package counts, and HS digits")}</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
@@ -394,7 +391,7 @@ export function LandingPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span>{t("Menghasilkan estimasi Rupiah at Risk dan draf Letter of Correction (EN/ID)", "Produces Rupiah at Risk estimates and editable EN/ID Correction Letters")}</span>
+                    <span>{t("Menghasilkan estimasi Rupiah at Risk dan draf surat koreksi siap kirim (ID/EN)", "Produces Rupiah at Risk estimates and ready-to-use Correction Letters (ID/EN)")}</span>
                   </li>
                 </ul>
               </div>
@@ -403,7 +400,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Focused Closing CTA — Spending Deep Forest Boldness in One Place */}
+      {/* Focused Closing CTA */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#0F3D2E] px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
           <div className="max-w-xl">
@@ -412,8 +409,8 @@ export function LandingPage() {
             </h2>
             <p className="mt-2 text-[14.5px] text-emerald-100/80">
               {t(
-                "Jalankan 4 PDF demo sintetis dalam satu klik atau unggah dokumen pengiriman Anda sendiri.",
-                "Run four synthetic demo PDFs in one click or upload your own shipment documents.",
+                "Coba langsung dengan contoh dokumen pengiriman atau unggah 4 PDF pengiriman Anda sendiri.",
+                "Try immediately with a sample shipment or upload your own four shipment PDFs.",
               )}
             </p>
           </div>
@@ -446,7 +443,7 @@ export function LandingPage() {
               {t("Audit Baru", "New Audit")}
             </Link>
             <Link href="/status" className="hover:text-[#0F3D2E]">
-              {t("Status Mesin", "Engine")}
+              {t("Status Sistem", "System")}
             </Link>
           </div>
         </footer>
