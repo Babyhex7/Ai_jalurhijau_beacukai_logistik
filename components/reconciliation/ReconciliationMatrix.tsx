@@ -98,9 +98,9 @@ export function ReconciliationMatrix({
               key={tab.id}
               type="button"
               onClick={() => onFilterChange(tab.id)}
-              className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors ${
                 filter === tab.id
-                  ? "bg-white text-[#0F3D2E] shadow-xs"
+                  ? "bg-[#0B3327] text-white"
                   : "text-[#52665E] hover:text-[#10211B]"
               }`}
             >

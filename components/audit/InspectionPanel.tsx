@@ -23,8 +23,18 @@ interface Props {
   onOpenLetter: (finding: AuditFinding, targetDoc: DocumentType) => void;
 }
 
+const FIELD_WHY_ID: Record<string, string> = {
+  blNumber: "Nomor B/L menghubungkan pemberitahuan impor dengan dokumen pengangkutan. Referensi yang berbeda dapat menunjuk pengiriman lain.",
+  consignee: "Identitas importir/consignee harus merujuk pada badan hukum yang sama di seluruh dokumen pengiriman.",
+  hsCode: "Digit HS Code menentukan pos tarif dan ketentuan impor. JalurHijau memeriksa konsistensi antar dokumen, bukan menetapkan klasifikasi resmi.",
+  grossWeightKg: "Berat kotor dicocokkan dengan manifes pengangkutan dan B/L saat proses kepabeanan.",
+  netWeightKg: "Berat bersih digunakan untuk pemeriksaan kuantitas pada pemberitahuan impor.",
+  totalPackages: "Jumlah kemasan pada PIB harus sesuai dengan manifes dan B/L; perbedaan sering memicu pemeriksaan fisik.",
+  declaredValue: "Nilai transaksi menjadi dasar nilai pabean. Perbandingan hanya dilakukan bila mata uang dan Incoterm sama.",
+};
+
 export function InspectionPanel({ report, finding, resolution, onResolve, onOpenLetter }: Props) {
-  const { t, fieldLabel } = useT();
+  const { lang, t, fieldLabel } = useT();
   const [previewDoc, setPreviewDoc] = useState<DocumentType | null>(null);
   const [noteInput, setNoteInput] = useState("");
   const rule = FIELD_RULES[finding.field];
@@ -60,7 +70,9 @@ export function InspectionPanel({ report, finding, resolution, onResolve, onOpen
               {finding.referenceDisplay ?? t("Tidak tersedia", "Unavailable")}
             </span>
           </div>
-          <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#6D7F78]">{rule.why}</p>
+          <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#6D7F78]">
+            {lang === "id" ? FIELD_WHY_ID[finding.field] ?? rule.why : rule.why}
+          </p>
         </div>
 
         {finding.recommendation && (
