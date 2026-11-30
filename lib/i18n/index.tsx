@@ -18,23 +18,32 @@ const FIELD_LABELS_I18N: Record<FieldKey, { id: string; en: string }> = {
 const KEY = "jalurhijau.lang.v1";
 const listeners = new Set<() => void>();
 let currentLang: Lang = "id";
+let hydratedStorage = false;
 
 function subscribe(l: () => void) {
   listeners.add(l);
+  if (!hydratedStorage && typeof window !== "undefined") {
+    hydratedStorage = true;
+    const stored = window.localStorage.getItem(KEY);
+    if ((stored === "en" || stored === "id") && stored !== currentLang) {
+      currentLang = stored;
+      queueMicrotask(() => {
+        for (const fn of listeners) fn();
+      });
+    }
+  }
   return () => {
     listeners.delete(l);
   };
 }
 
 function getSnapshot(): Lang {
-  if (typeof window === "undefined") return "id";
-  const stored = window.localStorage.getItem(KEY);
-  if (stored === "en" || stored === "id") currentLang = stored;
   return currentLang;
 }
 
 export function setAppLang(next: Lang) {
   currentLang = next;
+  hydratedStorage = true;
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(KEY, next);
