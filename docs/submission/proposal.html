@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal JalurHijau · Innovation in AIction 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --d:#0B3327; --g:#10A86B; --gd:#12805A; --ink:#0B3327; --body:#24332E; --mut:#5F726A;
+          --line:#D9E4DF; --soft:#F2F7F4; --red:#C0392B; --amb:#B7791F; --or:#DD6B20; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif; font-size:10.8pt; line-height:1.58; color:var(--body);
+         background:#E7ECE9; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { width:210mm; height:297mm; margin:0 auto 8mm; padding:8mm 21mm 8mm; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
+  .page > * { flex-shrink:0; }
+  @media print { body{background:#fff} .page{margin:0; page-break-after:always} }
+  h1,h2,h3 { color:var(--ink); margin:0; letter-spacing:-.015em; }
+  h2 { font-size:21pt; line-height:1.18; font-weight:800; margin:0 0 4mm; }
+  h3 { font-size:13.7pt; font-weight:800; margin:6mm 0 2.4mm; line-height:1.3; }
+  h3:first-of-type.top { margin-top:0; }
+  h4 { font-size:11.2pt; margin:3.6mm 0 1mm; color:var(--ink); font-weight:800; }
+  p { margin:0 0 2.6mm; }
+  b { color:var(--ink); }
+  sup { color:var(--gd); font-weight:700; font-size:9pt; }
+  mark { background:none; color:var(--ink); font-weight:800; }
+  .mono { font-family:Consolas,"Cascadia Mono",monospace; }
+  .lead { font-size:12.3pt; line-height:1.6; }
+  .note { font-size:9pt; color:var(--mut); line-height:1.5; }
+  .kick { font-size:9pt; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--gd); margin-bottom:2mm; }
+  .run { display:flex; justify-content:space-between; align-items:center; font-size:9pt; color:var(--mut); margin-bottom:9mm; }
+  .run .l { display:flex; gap:1.6mm; align-items:center; font-weight:800; color:var(--ink); }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; font-size:9pt; color:var(--mut); padding-top:3mm; }
+
+  /* cover */
+  .hero { margin:-8mm -21mm 0; height:196mm; position:relative; background:url(img/sampul-hijau.jpg) center/cover; color:#fff; }
+  .hero > div { position:absolute; left:21mm; right:21mm; }
+  .logo { top:20mm; display:flex; align-items:center; gap:3mm; font-size:19pt; font-weight:800; }
+  .logo span { font-weight:400; }
+  .htxt { bottom:13mm; }
+  .htxt .kick { color:#9BE8C6; }
+  .htxt h1 { color:#fff; font-size:29pt; line-height:1.14; font-weight:800; margin:0 0 4mm; }
+  .htxt p { font-size:12.8pt; line-height:1.55; }
+  .by { display:flex; gap:16mm; border-top:1px solid #4F7366; padding-top:4.5mm; margin-top:6mm; font-size:10.5pt; }
+  .by small { display:block; font-size:9pt; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#9BE8C6; }
+
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:7mm; }
+  .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; }
+  .g4 { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .stat { border-top:3px solid var(--g); padding-top:3mm; }
+  .stat .n { font-size:21pt; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.15; }
+  .stat h4 { margin:1mm 0; }
+  .stat p { font-size:9.6pt; line-height:1.55; margin:0; }
+  .card { border:1px solid var(--line); border-radius:3mm; padding:4mm 5mm; }
+  .card .n { font-size:20pt; font-weight:800; color:var(--ink); line-height:1.2; }
+  .card p { font-size:9.5pt; margin:1mm 0 0; line-height:1.5; }
+  .card h4 { margin:0 0 1mm; }
+  .soft { background:var(--soft); border-radius:3mm; padding:5mm 6mm; }
+  .soft p:last-child { margin:0; }
+  .bar { border-left:3px solid var(--g); background:var(--soft); border-radius:0 3mm 3mm 0; padding:4mm 6mm; }
+  .bar p:last-child { margin:0; }
+  .quote { border-left:3px solid var(--g); padding:1mm 0 1mm 5mm; }
+  .quote p:last-child { margin:0; }
+  .dark { background:var(--d); color:#E4F2EC; border-radius:3mm; padding:5mm 6mm; }
+  .dark b, .dark .kick { color:#fff; }
+  .dark .kick { color:#9BE8C6; }
+  .dark p:last-child { margin:0; }
+
+  table { width:100%; border-collapse:collapse; font-size:9.7pt; line-height:1.45; }
+  th { text-align:left; font-size:9pt; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); padding:0 3mm 2mm 0; border-bottom:1.6px solid var(--d); }
+  td { padding:2.3mm 3mm 2.3mm 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.tight td { padding-top:1.6mm; padding-bottom:1.6mm; }
+
+  ul.dot { list-style:none; margin:0 0 2.6mm; padding:0; }
+  ul.dot li { position:relative; padding-left:5mm; margin-bottom:1.8mm; }
+  ul.dot li::before { content:""; position:absolute; left:0; top:1.9mm; width:2mm; height:2mm; border-radius:50%; background:var(--g); }
+  .d { display:inline-block; width:2.2mm; height:2.2mm; border-radius:50%; margin-right:2mm; background:var(--g); }
+  .d.r{background:var(--red)} .d.a{background:var(--amb)} .d.o{background:var(--or)} .d.n{background:#AFC2BA} .d.k{background:var(--d)} .d.w{background:#fff;border:1px solid var(--mut)}
+
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:2.4mm; }
+  .flow div { border:1px solid var(--line); border-radius:3mm; text-align:center; padding:3.6mm 1.6mm; font-size:9.2pt; line-height:1.4; }
+  .flow div b { display:block; font-size:9.9pt; margin-bottom:.6mm; }
+  .flow .ai { background:var(--g); border-color:var(--g); color:#fff; }
+  .flow .cd { background:var(--d); border-color:var(--d); color:#DCEFE7; }
+  .flow .h { background:var(--soft); }
+  .flow .ai b,.flow .cd b { color:#fff; }
+  .legend { margin-top:2.4mm; font-size:9pt; color:var(--mut); display:flex; gap:6mm; }
+
+  .chain { display:flex; align-items:stretch; }
+  .chain div { flex:1; border:1px solid var(--line); border-radius:3mm; padding:3.4mm; font-size:9.2pt; line-height:1.45; }
+  .chain div b { display:block; margin-bottom:1mm; font-size:9.9pt; }
+  .chain i { width:6mm; display:flex; align-items:center; justify-content:center; color:var(--g); font-style:normal; font-weight:800; }
+
+  .shot { border:1px solid var(--line); border-radius:3mm; overflow:hidden; background:#fff; }
+  .shot img { display:block; width:100%; }
+  .cap { font-size:9pt; color:var(--mut); margin-top:1.8mm; line-height:1.5; }
+
+  .hl { background:var(--red); }
+  .docs { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+  .doc { border:1px solid var(--line); border-radius:3mm; padding:3mm; font-size:9pt; }
+  .doc b { display:block; font-size:9.4pt; margin-bottom:1.6mm; }
+  .doc span { display:block; font-family:Consolas,monospace; font-size:9.6pt; line-height:1.75; }
+  .doc span.x { color:var(--ink); font-weight:800; }
+
+  .refs { font-size:9.2pt; padding-left:5mm; margin:0; line-height:1.55; overflow-wrap:anywhere; }
+  .refs li { margin-bottom:2.2mm; }
+  .refs span { color:var(--mut); }
+  .compact { line-height:1.45; font-size:10pt; }
+  .compact .lead { font-size:10.4pt; line-height:1.45; }
+  .compact .run { margin-bottom:6mm; }
+  .compact h2 { margin-bottom:3mm; }
+  .compact h3 { margin:3.6mm 0 1.8mm; }
+  .compact h4 { margin:2.2mm 0 .6mm; }
+  .compact p { margin-bottom:1.7mm; }
+  .compact table { font-size:9pt; line-height:1.35; }
+  .compact td { padding-top:1.1mm; padding-bottom:1.1mm; }
+  .compact ul.dot li { margin-bottom:.8mm; }
+  .compact .soft { padding:3.6mm 5mm; }
+  .compact .card { padding:3mm 4.5mm; }
+  .compact .bar { padding:2.6mm 5mm; }
+  .compact .chain div { padding:2.6mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="page">
+  <div class="hero">
+    <div class="logo"><svg width="40" height="26" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 2h9l9 9-9 9H2l9-9z" fill="#fff"/><path d="M15 2h7l9 9-9 9h-7l9-9z" fill="#10A86B"/></svg><div>Jalur<span>Hijau</span></div></div>
+    <div class="htxt">
+      <div class="kick">Proposal · Innovation in AIction 2026</div>
+      <h1>Deteksi ketidaksesuaian dokumen impor sebelum PIB diajukan</h1>
+      <p>JalurHijau mengekstraksi informasi dari Commercial Invoice, Packing List, Bill of Lading, dan Draft PIB dengan AI, membandingkannya, lalu menunjukkan setiap ketidaksesuaian beserta halaman sumbernya.</p>
+      <div class="by">
+        <div><small>Tim JalurHijau</small>Bagas Adhi Nugraha · Fatra Alkhawarizmi</div>      </div>
+    </div>
+  </div>
+  <div style="margin-top:9mm">
+    <div class="kick">JalurHijau · Ringkasan 30 detik</div>
+    <div class="g3">
+      <div class="stat"><div class="n">58%</div><h4>Urgensi</h4><p>waktu tunggu kontainer impor di Tanjung Priok habis <mark>sebelum PIB diajukan</mark> (Bank Dunia &amp; ITB, 2014). Di tahap itu empat dokumen harus dicocokkan.</p></div>
+      <div class="stat"><div class="n">7 data</div><h4>Solusi</h4><p>yang dicocokkan di empat dokumen: <mark>nomor B/L, nama importir, HS Code, berat kotor, berat bersih, jumlah kemasan, dan nilai transaksi</mark>. AI membaca, aturan membandingkan, staf meninjau.</p></div>
+      <div class="stat"><div class="n">Rp19,75 jt</div><h4>Hasil</h4><p><mark>perkiraan biaya jika tiga selisih pada contoh lolos</mark>: tertahan di pelabuhan Rp7,5 jt, revisi dokumen Rp2,25 jt, risiko administratif Rp10 jt. Angka asumsi, bukan tarif resmi.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span></span><span>Foto: Terminal peti kemas Tanjung Priok · Niels Johannes, Wikimedia Commons, CC BY-SA 4.0</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page compact" data-n="2">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">Deskripsi singkat</div>
+  <h2>JalurHijau: pemeriksa dokumen impor sebelum PIB diajukan</h2>
+  <div id="desc">
+    <h4>Masalah</h4>
+    <p>Sebelum PIB diajukan, Commercial Invoice, Packing List, Bill of Lading, dan Draft PIB harus menyebut data yang sama. Keempatnya datang dari pihak berbeda dengan format berbeda. Berat, HS Code, atau jumlah kemasan yang tidak cocok dapat berujung revisi dokumen, kontainer tertahan, dan risiko sanksi. Pemeriksaan ini masih banyak bergantung pada ketelitian staf yang dikejar tenggat.</p>
+    <h4>Target pengguna dan bukti kebutuhan</h4>
+    <p>Pengguna utama adalah staf dokumen PPJK, disusul tim ekspor-impor di perusahaan importir. Dua studi kasus tugas akhir pada PPJK mencatat ketidaksesuaian data antardokumen dan penolakan dokumen impor.<sup>3,4</sup> Studi Bank Dunia dan ITB (2014) menemukan 58% waktu tunggu kontainer impor di Tanjung Priok terjadi sebelum PIB diajukan.<sup>1</sup> Wawancara langsung dengan pengguna belum kami lakukan dan menjadi langkah berikutnya.</p>
+    <h4>Pendekatan AI</h4>
+    <p>AI mengekstraksi data dari setiap PDF menjadi data terstruktur berisi nilai asli, nomor halaman, dan tingkat keyakinan. Hasilnya diperiksa dengan skema, lalu kode deterministik menormalisasi dan membandingkan tujuh data kunci. Hasil dengan keyakinan di bawah 80% ditandai perlu tinjauan, dan data yang tidak ditemukan tidak pernah dianggap cocok. Staf memverifikasi temuan dan memutuskan tindak lanjut.</p>
+    <div class="bar" style="margin:1mm 0"><h4 style="margin-top:0">Pembeda</h4><p>AI hanya membaca. Perbandingan dikerjakan aturan yang diuji, sehingga input yang sama selalu menghasilkan status yang sama. Setiap temuan menunjuk halaman sumbernya. Alat pengisi PIB membantu mengisi formulir, sedangkan JalurHijau memeriksa apakah isinya cocok dengan dokumen sumber.</p></div>
+    <h4>Nilai yang diharapkan</h4>
+    <p>Ketidaksesuaian ditemukan sebelum pengajuan, bukan sesudahnya. Pengguna mendapat daftar temuan, bukti halaman, estimasi eksposur finansial dari asumsi yang bisa diubah, dan draf surat koreksi. Target pilot: waktu cek per pengiriman turun minimal 50%.</p>
+    <h4>Tahap saat ini</h4>
+    <p>MVP web berjalan dari unggah sampai surat koreksi. Ekstraksi dengan Gemini sudah diuji pada tiga skenario dokumen sintetis, tetapi akurasinya pada dokumen nyata belum diukur. Adapter Netra Runtime sudah dibuat dan belum diuji. Pada uji tersebut, selisih yang sengaja ditanam terdeteksi dengan waktu proses sekitar 3 sampai 10 detik per set dokumen. Belum ada pengguna komersial.</p>
+    <h4>Format demo</h4>
+    <p>Demonstrasi langsung selama lima menit dengan satu contoh pengiriman, dari unggah dokumen sampai surat koreksi, dilanjutkan tanya jawab tiga menit.</p>
+    <h4>Langkah berikutnya</h4>
+    <p>Mewawancarai staf PPJK dan tim ekspor-impor, menguji akurasi dengan dokumen nyata yang disamarkan, menjalankan pilot terbatas bersama PPJK, dan menguji Netra Runtime untuk dokumen yang sensitif.</p>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page compact" data-n="3">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">Kenapa ini mendesak</div>
+  <h2>Satu ketidaksesuaian dokumen dapat menunda proses impor</h2>
+  <div class="soft">
+    <p>Sebagai ilustrasi: sore hari di sebuah kantor PPJK di Tanjung Priok, seorang staf dokumen menyelesaikan PIB untuk satu kontainer laptop dari Shenzhen, dengan empat PDF terbuka berdampingan. Ia mencocokkan angka satu per satu, dan tenggatnya tinggal hitungan jam.</p>
+    <div class="docs">
+      <div class="doc"><b>Invoice</b><span>8471.30.10</span><span>12,500 KG</span><span>500 CTNS</span></div>
+      <div class="doc"><b>Packing List</b><span>8471.30.10</span><span>12,500 KG</span><span>500 CTNS</span></div>
+      <div class="doc"><b>Bill of Lading</b><span>—</span><span class="x">12,800 KG</span><span>500 PKGS</span></div>
+      <div class="doc"><b>Draft PIB</b><span class="x">8471.30.90</span><span>12.500 kg</span><span class="x">480 karton</span></div>
+    </div>
+    <p class="note" style="margin-top:2.6mm">Baris: HS Code, berat kotor, jumlah kemasan. Ilustrasi skenario, bukan kasus aktual. Angkanya sama dengan yang tampak di tangkapan layar.</p>
+  </div>
+  <h3>Jika ketidaksesuaian tidak terdeteksi</h3>
+  <div class="chain">
+    <div><b>PIB diajukan</b>dengan data yang tidak konsisten</div><i>→</i>
+    <div><b>Dokumen direvisi</b>menunggu dokumen baru dari supplier atau pelayaran</div><i>→</i>
+    <div><b>Kontainer tertahan</b>biaya penumpukan dan demurrage bisa terus berjalan</div><i>→</i>
+    <div><b>Risiko sanksi</b>bila nilai pabean ikut salah dan kurang bayar</div>
+  </div>
+  <h3>Angka yang membuatnya mendesak</h3>
+  <div class="g4">
+    <div class="card"><div class="n">58%</div><p>waktu tunggu kontainer impor di Tanjung Priok habis di tahap <i>pre-clearance</i>, sejak bongkar kapal sampai PIB diajukan, saat dokumen disiapkan.</p><p class="note">Bank Dunia &amp; ITB, 2014<sup>1</sup></p></div>
+    <div class="card"><div class="n">Jalur hijau</div><p>sejak akhir September 2025 juga bisa diperiksa fisik secara acak. Data yang tidak konsisten makin mungkin ketahuan.</p><p class="note">Bisnis.com<sup>5</sup></p></div>
+    <div class="card"><div class="n">350.000</div><p>dokumen per hari, setidaknya, diolah sistem CEISA (data 2023), dengan nilai impor 2025 sekitar US$241 miliar.</p><p class="note">DJBC via DDTCNews<sup>6</sup>; BPS<sup>7</sup></p></div>
+    <div class="card"><div class="n">100–1.000%</div><p>denda dari kekurangan bea masuk bila nilai pabean salah diberitahukan, berjenjang sesuai besar kekurangannya.</p><p class="note">PP 28/2008 jo. PP 39/2019<sup>2</sup></p></div>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">1 · Masalah</div>
+  <h2>Empat dokumen, tiga penerbit, dicocokkan dengan mata</h2>
+  <p class="lead">Sebelum mengajukan Pemberitahuan Impor Barang (PIB/BC 2.0), staf harus memastikan empat dokumen menyebut data yang sama. Masalahnya, setiap dokumen dibuat pihak yang berbeda dengan format masing-masing.</p>
+  <table>
+    <tr><th style="width:27%">Dokumen</th><th style="width:25%">Penerbit</th><th>Data yang harus sama</th></tr>
+    <tr><td><b>Commercial Invoice</b></td><td>Supplier luar negeri</td><td>Importir, HS Code, berat, jumlah kemasan, nilai transaksi</td></tr>
+    <tr><td><b>Packing List</b></td><td>Supplier luar negeri</td><td>Importir, HS Code, berat kotor dan bersih, kemasan</td></tr>
+    <tr><td><b>Bill of Lading</b></td><td>Pelayaran / forwarder</td><td>Nomor B/L, consignee, berat kotor, kemasan</td></tr>
+    <tr><td><b>Draft PIB</b></td><td>PPJK</td><td>Semua data di atas</td></tr>
+  </table>
+  <p style="margin-top:4mm">Pola ini tercatat dalam penelitian. Studi pada sebuah PPJK menyebut masalah yang sering timbul adalah <mark>ketidaksesuaian antara barang yang diperiksa Bea Cukai dan isi B/L, invoice, serta packing list</mark>, berupa beda jumlah barang, spesifikasi, HS Code, atau nilai. Tekanan tenggat membuat staf terburu-buru dan kesalahan bertambah.<sup>3</sup> Studi lain di PT Kay Ocean Indonesia, Semarang, mencatat dokumen impor yang ditolak pada 3 dari 5 bulan pengamatan (Juli–November 2024).<sup>4</sup></p>
+  <div class="quote"><p>Sejak akhir September 2025, Bea Cukai juga melakukan pemeriksaan fisik acak terhadap barang impor di jalur hijau.<sup>5</sup> Dokumen yang tidak konsisten kini lebih mungkin ketahuan, juga pada importir berisiko rendah.</p></div>
+  <h3>Siapa yang merasakannya</h3>
+  <table>
+    <tr><th style="width:27%">Persona</th><th style="width:36%">Masalah</th><th>Yang dibutuhkan</th></tr>
+    <tr><td><b>Staf dokumen PPJK</b><br><span class="note">pengguna utama</span></td><td>Mencocokkan angka manual, mudah terlewat saat dikejar waktu</td><td>Daftar ketidaksesuaian yang jelas dan dapat diperiksa di halaman sumber</td></tr>
+    <tr><td><b>Tim ekspor-impor importir</b></td><td>Tidak tahu apakah dokumen sudah aman sebelum diserahkan ke PPJK</td><td>Status tegas: siap ditinjau atau perlu tindakan</td></tr>
+    <tr><td><b>Supervisor PPJK</b><br><span class="note">pembeli</span></td><td>Tidak punya gambaran risiko per pengiriman</td><td>Ringkasan temuan dan estimasi biaya untuk menentukan prioritas</td></tr>
+  </table>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <h3 style="margin-top:0">Yang akan kami validasi langsung ke pengguna</h3>
+  <p>Bukti kebutuhan saat ini berasal dari studi kasus PPJK dan data publik. Wawancara terstruktur dengan staf PPJK dan importir di sekitar Tanjung Priok menjadi langkah berikutnya, untuk menguji tiga hipotesis. Jawabannya sekaligus menjadi baseline untuk mengukur waktu yang dihemat saat pilot.</p>
+  <table class="tight">
+    <tr><th style="width:48%">Hipotesis</th><th>Pertanyaan untuk narasumber</th></tr>
+    <tr><td><b>H1.</b> Cek manual menyita waktu yang berarti di setiap pengiriman.</td><td>Berapa lama cek dokumen untuk satu pengiriman? Berapa pengiriman per hari?</td></tr>
+    <tr><td><b>H2.</b> Revisi karena dokumen tidak cocok cukup sering dan mahal.</td><td>Seberapa sering revisi terjadi? Kesalahan apa yang paling sering? Berapa biaya atau waktu yang hilang?</td></tr>
+    <tr><td><b>H3.</b> Staf mau memakai alat bila temuannya bisa ditelusuri dan dokumennya aman.</td><td>Mau mencoba JalurHijau? Fitur apa yang paling penting?</td></tr>
+  </table>
+  <div style="margin-top:8mm">
+    <div class="kick">2 · Solusi</div>
+    <h2>Dari empat PDF menjadi laporan pemeriksaan</h2>
+    <p>JalurHijau menggabungkan ekstraksi informasi berbasis AI dengan mesin validasi deterministik untuk memeriksa tujuh data kunci. Hasilnya laporan ketidaksesuaian dengan bukti halaman, estimasi eksposur finansial, dan draf surat koreksi. Setiap temuan tetap diverifikasi staf.</p>
+    <div class="flow">
+      <div><b>1. Unggah</b>4 PDF</div>
+      <div class="ai"><b>2. Ekstraksi AI</b>7 data + halaman</div>
+      <div class="cd"><b>3. Validasi</b>skema + normalisasi</div>
+      <div class="cd"><b>4. Bandingkan</b>aturan yang teruji</div>
+      <div class="h"><b>5. Staf meninjau</b>bukti + surat</div>
+    </div>
+    <div class="legend"><span><i class="d"></i>AI</span><span><i class="d k"></i>kode deterministik</span><span><i class="d w"></i>manusia</span></div>
+  </div>
+  <h3>Langkah 1 · Unggah empat dokumen</h3>
+  <p>Setiap dokumen punya slot sendiri. File yang bukan PDF atau terlalu besar langsung ditolak. Tersedia juga tiga skenario contoh siap pakai.</p>
+  <div class="shot" style="width:78%; margin:0 auto; max-height:60mm"><img src="img/02-upload.png" alt="Ruang kerja unggah empat dokumen"></div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <h3 style="margin-top:0">Langkah 2 · Hasil audit dalam satu layar</h3>
+  <p>Ringkasan menunjukkan berapa data yang cocok dan berapa yang perlu dikoreksi. Matriks menampilkan satu baris per data dan satu kolom per dokumen. Sel yang berbeda diberi warna, dan selisihnya dihitung.</p>
+  <div class="shot"><img src="img/f-ringkasan.png" alt="Ringkasan hasil audit"></div>
+  <div class="shot" style="margin-top:3mm"><img src="img/f-matriks.png" alt="Matriks rekonsiliasi lintas dokumen"></div>
+  <div class="cap">Contoh pengiriman: berat kotor B/L +2,4%, HS Code di Draft PIB berbeda, dan jumlah kemasan kurang 20 karton. <b>Ketiganya ditandai Kritis.</b></div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page compact" data-n="7">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:0">Tujuh data kunci</h3>
+      <table class="tight">
+        <tr><th style="width:40%">Data</th><th>Cara dibandingkan</th></tr>
+        <tr><td>Nomor B/L</td><td>Setelah normalisasi</td></tr>
+        <tr><td>Importir / consignee</td><td>Beda penulisan dipisah sebagai Minor</td></tr>
+        <tr><td>HS Code</td><td>Digit dicocokkan setelah normalisasi</td></tr>
+        <tr><td>Berat kotor</td><td>Toleransi ±0,5%</td></tr>
+        <tr><td>Berat bersih</td><td>Toleransi ±0,5%</td></tr>
+        <tr><td>Jumlah kemasan</td><td>Selisih berapa pun ditandai</td></tr>
+        <tr><td>Nilai transaksi</td><td>Hanya bila mata uang dan Incoterm sama</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Status temuan</h3>
+      <table class="tight">
+        <tr><th style="width:45%">Status</th><th>Contoh</th></tr>
+        <tr><td><i class="d r"></i><b>Kritis</b></td><td>Berat B/L +2,4%</td></tr>
+        <tr><td><i class="d a"></i><b>Minor</b></td><td>PT. vs PT</td></tr>
+        <tr><td><i class="d o"></i><b>Perlu tinjauan</b></td><td>Invoice FOB, PIB CIF</td></tr>
+        <tr><td><i class="d n"></i><b>Tidak ada</b></td><td>Data wajib tidak ditemukan</td></tr>
+        <tr><td><i class="d"></i><b>Cocok</b></td><td>Nomor B/L</td></tr>
+      </table>
+      <p class="note" style="margin-top:3mm">Beda penulisan tidak disamakan dengan selisih angka, supaya temuan yang serius tidak tenggelam.</p>
+    </div>
+  </div>
+  <h3>Langkah 3 · Bukti halaman untuk setiap angka</h3>
+  <div class="g2" style="grid-template-columns:.9fr 1.1fr">
+    <div class="shot"><img src="img/f-bukti.png" alt="Panel bukti sumber per dokumen"></div>
+    <div>
+      <p>Klik satu baris, dan panel bukti menampilkan untuk setiap dokumen:</p>
+      <ul class="dot">
+        <li>nilai asli persis seperti tertulis;</li>
+        <li>nilai setelah normalisasi, misalnya <span class="mono">12,500.00 KGS → 12500</span>;</li>
+        <li>nomor halaman dan pratinjau PDF-nya;</li>
+        <li>tingkat keyakinan hasil ekstraksi.</li>
+      </ul>
+      <p>Staf bisa memastikan temuan, lalu menandainya <b>"Sudah dikonfirmasi"</b> beserta catatan.</p>
+    </div>
+  </div>
+  <h3>Langkah 4 · Estimasi eksposur finansial (Rupiah at Risk)</h3>
+  <p>Pada contoh ini totalnya <b>Rp19,75 juta</b> untuk satu kontainer: Rp7,5 juta biaya tertahan (Rp2,5 juta × 3 hari), Rp2,25 juta revisi B/L dan PIB (Rp1,5 juta + Rp750 ribu), dan Rp10 juta eksposur administratif (asumsi Rp5 juta per temuan kritis pada PIB, dua temuan).</p>
+  <div class="shot"><img src="img/f-rupiah.png" alt="Rincian Rupiah at Risk"></div>
+  <div class="cap">Jumlah kontainer dan tarif harian bisa diubah di layar. Ini estimasi dari asumsi buatan kami, bukan perhitungan resmi sanksi kepabeanan; temuan kritis tidak otomatis berarti denda.</div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <h3 style="margin-top:0">Langkah 5 · Draf surat koreksi ke pihak yang tepat</h3>
+  <div class="g2" style="grid-template-columns:1.1fr .9fr">
+    <div class="shot"><img src="img/f-surat.png" alt="Draf surat permintaan koreksi"></div>
+    <div>
+      <p>Satu klik menghasilkan draf surat untuk pihak yang harus memperbaiki dokumennya:</p>
+      <table class="tight">
+        <tr><td>Invoice, Packing List</td><td>→ supplier</td></tr>
+        <tr><td>Bill of Lading</td><td>→ pelayaran</td></tr>
+        <tr><td>Draft PIB</td><td>→ tim internal</td></tr>
+      </table>
+      <p style="margin-top:3mm">Surat tersedia dalam Bahasa Indonesia dan Inggris, bisa diedit, disalin, diunduh, atau dicetak. <mark>Sistem tidak pernah mengirim email sendiri.</mark></p>
+    </div>
+  </div>
+  <div style="margin-top:10mm">
+    <div class="kick">3 · Pendekatan AI</div>
+    <h2>AI membaca, kode membandingkan, staf memutuskan</h2>
+    <p class="lead">Model bahasa unggul membaca dokumen yang tata letaknya berbeda-beda, tetapi bisa keliru saat membandingkan angka. Karena itu JalurHijau memakai AI hanya untuk membaca, dan menyerahkan perbandingan ke aturan yang bisa diuji.</p>
+    <table>
+      <tr><th style="width:30%">Tugas</th><th style="width:24%">Dikerjakan oleh</th><th>Alasan</th></tr>
+      <tr><td>Membaca PDF dari berbagai supplier dan pelayaran</td><td><i class="d"></i><b>AI (LLM)</b></td><td>Setiap penerbit punya format sendiri. Aturan kaku tidak cukup.</td></tr>
+      <tr><td>Membandingkan angka dan memberi status</td><td><i class="d k"></i><b>Kode deterministik</b></td><td>Input yang sama selalu menghasilkan status yang sama, dan aturannya diuji dengan unit test.</td></tr>
+      <tr><td>Memutuskan dokumen siap diajukan</td><td><i class="d w"></i><b>Staf</b></td><td>Tanggung jawab hukum tetap pada importir dan PPJK.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="page compact" data-n="9">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <h3 style="margin-top:0">Cara kerja AI, dari PDF ke temuan</h3>
+  <div class="chain">
+    <div><b>1. PDF masuk</b>dikirim ke Gemini dengan instruksi: ambil hanya yang tertulis</div><i>→</i>
+    <div><b>2. Data terstruktur</b>nilai, teks asli, halaman, keyakinan</div><i>→</i>
+    <div><b>3. Cek skema</b>format salah ditolak; data tak ada tetap kosong</div><i>→</i>
+    <div><b>4. Aturan</b>normalisasi lalu perbandingan deterministik</div><i>→</i>
+    <div><b>5. Staf</b>cek bukti, konfirmasi, tindak lanjut</div>
+  </div>
+  <p class="note" style="margin-top:2mm">Jika layanan AI gagal dan PDF memiliki lapisan teks, parser cadangan mengambil alih dan laporan menandainya.</p>
+  <h3>Pengaman yang sudah dibangun</h3>
+  <ul class="dot">
+    <li><b>Bukti dapat ditelusuri.</b> Data hasil ekstraksi AI membawa nilai asli, nomor halaman, dan tingkat keyakinan.</li>
+    <li><b>Validasi skema.</b> Output AI diperiksa dengan Zod. Format yang salah ditolak.</li>
+    <li><b>Kosong tidak sama dengan cocok.</b> Data yang tidak ditemukan tidak pernah ditandai "Cocok".</li>
+    <li><b>Ambang keyakinan.</b> Hasil baca dengan keyakinan di bawah 80% otomatis menjadi Perlu tinjauan.</li>
+    <li><b>Perbandingan setara.</b> Nilai transaksi hanya dibandingkan bila mata uang dan Incoterm sama.</li>
+    <li><b>Cadangan transparan.</b> Bila layanan AI tidak tersedia, sumber pemrosesan terlihat di laporan.</li>
+    <li><b>Tanpa pengiriman otomatis.</b> Tidak ada yang dikirim ke CEISA atau email tanpa tindakan staf.</li>
+  </ul>
+  <h3>Keamanan dokumen dan Netra Runtime</h3>
+  <div class="g2">
+    <div>
+      <p>Invoice, nilai transaksi, dan data pemasok adalah rahasia dagang. Aplikasi tidak menyimpan file dokumen di server, tetapi <mark>saat ekstraksi AI aktif, dokumen dikirim ke penyedia AI</mark> (saat ini Google) dan tunduk pada kebijakan retensinya. Penyedia dapat diganti tanpa mengubah logika audit.</p>
+      <p>Netra Runtime kami siapkan karena, menurut situs resminya:<sup>8</sup></p>
+      <ul class="dot">
+        <li>inferensinya di infrastruktur di Indonesia;</li>
+        <li><i>zero data retention</i> secara default;</li>
+        <li>tersedia opsi dedicated dan on-premise;</li>
+        <li>API-nya kompatibel dengan OpenAI.</li>
+      </ul>
+      <p class="note">Klaim ini berasal dari penyedia dan belum kami uji.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:36%">Status</th><th>Komponen</th></tr>
+        <tr><td><i class="d"></i>Berjalan</td><td>Ekstraksi Gemini, parser cadangan berlabel, antarmuka penyedia AI</td></tr>
+        <tr><td><i class="d a"></i>Belum diuji</td><td>Adapter Netra Runtime</td></tr>
+        <tr><td><i class="d n"></i>Rencana</td><td>Deploy dedicated atau on-premise untuk klien besar</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="page compact" data-n="10">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">4 · Pasar dan positioning</div>
+  <h2>Pemeriksa sebelum submit, melengkapi alat pengisi PIB</h2>
+  <p>Alat pengisi PIB membantu PPJK mengisi formulir lebih cepat. JalurHijau memeriksa silang dokumen sebelum diajukan. Keduanya bisa dipakai bersama.</p>
+  <table class="tight">
+    <tr><th style="width:17%"></th><th>Cek manual</th><th>Pengisi PIB</th><th>Asisten AI umum</th><th style="width:25%">JalurHijau</th></tr>
+    <tr><td><b>Fokus</b></td><td>Mencocokkan dokumen</td><td>Mengisi formulir</td><td>Menjawab pertanyaan bebas</td><td><b>Mendeteksi ketidaksesuaian antardokumen</b></td></tr>
+    <tr><td><b>Bukti</b></td><td>Mata staf</td><td>Hasil isian</td><td>Tergantung perintah</td><td>Nilai asli + halaman sumber</td></tr>
+    <tr><td><b>Perbandingan</b></td><td>Bergantung orang</td><td>Bervariasi</td><td>Bisa berubah tiap kali</td><td>Aturan tetap yang teruji</td></tr>
+    <tr><td><b>Tindak lanjut</b></td><td>Tulis email sendiri</td><td>Bervariasi</td><td>Susun konteks sendiri</td><td>Draf surat ke pihak yang tepat</td></tr>
+  </table>
+  <h3>Ukuran pasar</h3>
+  <p>Sistem CEISA dipakai lebih dari <b>40.000 pengguna aktif</b> dan mengolah setidaknya <b>350.000 dokumen per hari</b> (data DJBC 2023, seluruh layanan).<sup>6</sup> Angka ini menggambarkan skala ekosistem, bukan pasar kami. Estimasi TAM/SAM/SOM akan kami susun setelah jumlah PPJK aktif dan volume PIB per segmen terverifikasi dari sumber resmi.</p>
+  <h3>Strategi masuk pasar</h3>
+  <table class="tight">
+    <tr><th style="width:10%">Tahap</th><th style="width:38%">Segmen</th><th>Alasan (hipotesis)</th></tr>
+    <tr><td>1</td><td><b>PPJK kecil-menengah di Tanjung Priok</b></td><td>Volume tinggi, belum punya sistem internal, keputusan cepat</td></tr>
+    <tr><td>2</td><td><b>Importir yang mengurus dokumen sendiri</b></td><td>Butuh pengaman sebelum menyerahkan ke PPJK</td></tr>
+    <tr><td>3</td><td><b>Forwarder dan importir besar</b></td><td>Butuh deploy privat dan integrasi</td></tr>
+  </table>
+  <p class="note" style="margin-top:2mm">Kanal: asosiasi seperti ALFI dan GINSI, komunitas staf ekspor-impor, dan kemitraan dengan penyedia alat pengisi PIB. Belum ada kerja sama yang terjalin.</p>
+  <h3>Model bisnis (hipotesis, diuji saat pilot)</h3>
+  <table class="tight">
+    <tr><th style="width:23%">Paket</th><th style="width:31%">Untuk</th><th>Skema</th></tr>
+    <tr><td><b>Uji coba</b></td><td>Calon pengguna</td><td>Kuota audit gratis per bulan</td></tr>
+    <tr><td><b>Per audit</b></td><td>PPJK kecil</td><td>Bayar per pengiriman, cocok untuk volume tidak rata</td></tr>
+    <tr><td><b>Langganan tim</b></td><td>PPJK menengah</td><td>Bulanan, beberapa pengguna dan riwayat audit</td></tr>
+    <tr><td><b>Enterprise</b></td><td>Importir dan forwarder besar</td><td>Rencana: lisensi dengan deploy privat</td></tr>
+  </table>
+  <p class="note" style="margin-top:2mm">Patokan harga: biaya satu audit harus jauh di bawah biaya satu hari kontainer tertahan. Biaya variabel utama adalah inferensi AI untuk empat dokumen.</p>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">5 · Kesiapan produk</div>
+  <h2>Sudah berjalan dari unggah sampai surat koreksi</h2>
+  <table class="tight">
+    <tr><th style="width:68%">Komponen</th><th>Status</th></tr>
+    <tr><td>Unggah dan validasi empat PDF</td><td><i class="d"></i>Berjalan</td></tr>
+    <tr><td>Ekstraksi AI (Gemini); akurasi pada dokumen nyata belum diukur</td><td><i class="d"></i>Berjalan, data sintetis</td></tr>
+    <tr><td>Parser cadangan berlabel</td><td><i class="d"></i>Berjalan</td></tr>
+    <tr><td>Mesin audit untuk 7 data kunci</td><td><i class="d"></i>Berjalan, diuji</td></tr>
+    <tr><td>Bukti halaman, pratinjau PDF, Rupiah at Risk, surat koreksi</td><td><i class="d"></i>Berjalan</td></tr>
+    <tr><td>Inferensi lewat Netra Runtime</td><td><i class="d a"></i>Adapter, belum diuji</td></tr>
+  </table>
+  <p class="note" style="margin-top:2mm">Teknologi: Next.js, TypeScript, Tailwind CSS, Zod, Vitest, Google Gemini.</p>
+  <h3>Hasil uji tiga skenario, 30 November 2026</h3>
+  <div class="g3">
+    <div class="card"><h4><i class="d r"></i>Tidak konsisten</h4><div class="n">3 kritis · 1 minor</div><p>Semua selisih yang ditanam terdeteksi, 3 data lain cocok. Waktu proses 6,7 detik.</p></div>
+    <div class="card"><h4><i class="d o"></i>Beda Incoterm</h4><div class="n">Ditahan</div><p>Invoice FOB, PIB CIF tidak dipaksa dibandingkan, ditandai Perlu tinjauan. 3,3 detik.</p></div>
+    <div class="card"><h4><i class="d"></i>Konsisten</h4><div class="n">7/7 cocok</div><p>Tidak ada temuan palsu. Gemini sempat sibuk, dua dokumen dibaca parser cadangan. 10,1 detik.</p></div>
+  </div>
+  <p class="note" style="margin-top:2mm">Model gemini-3.1-flash-lite, dokumen sintetis dari satu set template. Ini bukan ukuran akurasi pada dokumen nyata. Lima unit test lulus.</p>
+  <div class="g2" style="margin-top:2mm">
+    <div>
+      <h3>Batasan saat ini</h3>
+      <ul class="dot">
+        <li>Belum ada pengguna komersial maupun pilot.</li>
+        <li>Dokumen contoh masih sintetis.</li>
+        <li>Satu HS Code per dokumen, belum per baris barang.</li>
+        <li>PDF hasil scan belum didukung penuh.</li>
+        <li>Riwayat audit baru disimpan di browser.</li>
+        <li>Tidak terhubung ke CEISA dan tidak menetapkan klasifikasi HS resmi.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Risiko dan mitigasi</h3>
+      <table class="tight">
+        <tr><td style="width:38%">AI salah membaca angka</td><td>Bukti halaman, ambang keyakinan, konfirmasi staf</td></tr>
+        <tr><td>Layanan AI mati</td><td>Parser cadangan yang berlabel jelas</td></tr>
+        <tr><td>Kebocoran dokumen</td><td>File tidak disimpan di server; kebijakan retensi penyedia AI diverifikasi sebelum pilot</td></tr>
+        <tr><td>Terlalu percaya alat</td><td>Status terbaik hanya "siap ditinjau manual"</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">6 · Format demo, rencana, dan tim</div>
+  <h2>Demo lima menit: satu pengiriman, dari PDF sampai surat</h2>
+  <table class="tight">
+    <tr><th style="width:17%">Waktu</th><th style="width:30%">Bagian</th><th>Yang ditunjukkan</th></tr>
+    <tr><td>0:00–0:45</td><td><b>Masalah dan pengguna</b></td><td>Empat dokumen, tiga penerbit, cek manual</td></tr>
+    <tr><td>0:45–1:30</td><td><b>Solusi dan komponen AI</b></td><td>Peran AI, aturan, dan staf</td></tr>
+    <tr><td>1:30–4:15</td><td><b>Walkthrough produk</b></td><td>Unggah, analisis, bukti halaman, Rupiah at Risk, surat koreksi</td></tr>
+    <tr><td>4:15–5:00</td><td><b>Bukti dan langkah berikutnya</b></td><td>Hasil uji, batasan, rencana pilot</td></tr>
+  </table>
+  <h3>Rencana 90 hari setelah lomba</h3>
+  <table class="tight">
+    <tr><th style="width:15%">Waktu</th><th style="width:50%">Kegiatan</th><th>Target</th></tr>
+    <tr><td>Hari 0–30</td><td>Wawancara ≥ 5 narasumber; pilot dengan 1–2 PPJK memakai dokumen nyata yang disamarkan</td><td>Baseline waktu cek tercatat; akurasi per data ≥ 95% terhadap cek manual</td></tr>
+    <tr><td>Hari 31–60</td><td>Audit ulang dokumen revisi; dukungan PDF hasil scan; uji Netra Runtime</td><td>Waktu cek per pengiriman turun ≥ 50%</td></tr>
+    <tr><td>Hari 61–90</td><td>Satu surat untuk semua temuan per penerima; riwayat audit tim</td><td>Tidak ada data kosong yang lolos sebagai "Cocok"</td></tr>
+  </table>
+  <p class="note" style="margin-top:2mm">Angka di kolom target adalah sasaran, bukan capaian.</p>
+  <h3>Tim JalurHijau</h3>
+  <div class="g2">
+    <div class="card"><h4>Bagas Adhi Nugraha</h4><p>Co-founder</p></div>
+    <div class="card"><h4>Fatra Alkhawarizmi</h4><p>Co-founder</p></div>
+  </div>
+  <div class="dark" style="margin-top:6mm">
+    <div class="kick">Ringkasan</div>
+    <p>Studi 2014 di Tanjung Priok menunjukkan bagian terbesar waktu tunggu kontainer impor terjadi sebelum PIB diajukan, tahap saat empat dokumen harus dicocokkan. JalurHijau memeriksa tujuh data kunci, menelusurkan setiap ketidaksesuaian ke halaman sumber, dan menyiapkan draf surat koreksi. Langkah berikutnya: menguji akurasi pada dokumen nyata yang disamarkan, memvalidasi kebutuhan bersama PPJK, dan menguji Netra Runtime.</p>
+  </div>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="page">
+  <div class="run"><div class="l">» JalurHijau</div><div>Proposal · Innovation in AIction 2026</div></div>
+  <div class="kick">Sumber</div>
+  <h2>Referensi</h2>
+  <ol class="refs">
+    <li>Bank Dunia, "Moving Cargo Faster in Indonesia's Main Sea Port", 19 Februari 2014 (studi bersama ITB). <span>worldbank.org/en/news/feature/2014/02/19/moving-cargo-faster-in-indonesia-main-sea-port</span></li>
+    <li>PP 39 Tahun 2019 tentang Perubahan atas PP 28/2008; DDTCNews, "Catat! Salah Beritahukan Nilai Pabean Bisa Kena Denda hingga 1.000%". <span>news.ddtc.co.id/berita/nasional/1804013</span></li>
+    <li>Tugas akhir Universitas Diponegoro tentang kesalahan input data pada PPJK PT XYZ, Bab I. <span>eprints2.undip.ac.id/37977/2/BAB%20I.pdf</span></li>
+    <li>"Analisis Proses Penerimaan Dokumen PIB untuk Akurasi Pengiriman pada PT Kay Ocean Indonesia di Semarang", tugas akhir Universitas Diponegoro, Bab I. <span>eprints2.undip.ac.id/36816/3/BAB%20I.pdf</span></li>
+    <li>Bisnis.com, "Resmi, Bea Cukai Cek Fisik Jalur Hijau Impor Secara Acak", 30 September 2025. <span>ekonomi.bisnis.com/read/20250930/259/1916135</span></li>
+    <li>DDTCNews, "DJBC Klaim Layanan Kepabeanan Makin Efisien, Untungkan Pengguna Jasa", 18 Juni 2023. <span>news.ddtc.co.id/berita/nasional/1795118</span></li>
+    <li>BPS, rilis ekspor dan impor Indonesia Desember 2025, 2 Februari 2026. <span>bps.go.id/id/pressrelease/2026/02/02/2537</span></li>
+    <li>Netra Runtime, situs resmi dan dokumentasi, diakses 1 Desember 2026. <span>netra.sh</span></li>
+  </ol>
+  <p class="note" style="margin-top:6mm">Foto sampul: Terminal peti kemas Tanjung Priok, oleh Niels Johannes, Wikimedia Commons, lisensi CC BY-SA 4.0. Nama perusahaan, nomor B/L, dan angka pada tangkapan layar berasal dari dokumen contoh sintetis. JalurHijau tidak berafiliasi dengan DJBC atau CEISA.</p>
+  <div class="foot"><span>Tim JalurHijau · Bagas Adhi Nugraha · Fatra Alkhawarizmi</span><span>13</span></div>
+</section>
+
+</body>
+</html>
